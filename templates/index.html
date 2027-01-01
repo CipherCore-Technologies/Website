@@ -522,6 +522,13 @@
             color: #5A6272;
         }
 
+        /* ---------- Page copy ---------- */
+        .motto { margin-top: 1.8rem; font-size: 0.9rem; color: var(--ink-soft); }
+        .service-item h3, .why-item h3 { font-family: var(--display); font-size: 1.05rem; margin-bottom: 0.4rem; }
+        .service-item p { font-weight: 400; font-size: 0.92rem; color: var(--ink-soft); }
+        .why-grid { list-style: none; }
+        #what-we-build { scroll-margin-top: 90px; }
+
         /* ---------- Responsive ---------- */
         @media (max-width: 860px) {
             .hero {
@@ -650,13 +657,13 @@
         <!-- Hero -->
         <section class="hero">
             <div class="hero-copy">
-                <span class="eyebrow">// CIPHERCORE TECHNOLOGIES</span>
-                <h1>The core of your digital future, built on code you can trust.</h1>
-                <p class="subheadline">We design and build software solutions — from websites to management systems — for businesses and institutions ready to go digital.</p>
+                <h1>Custom software built around how your organisation works.</h1>
+                <p class="subheadline">We build websites, portals and management systems for businesses, schools and institutions. Need something else? Tell us the problem and we’ll talk through how to solve it.</p>
                 <div class="cta-row">
-                    <a href="contact.html" class="cta-button">Get a Free Quote</a>
-                    <a href="portfolio.html" class="cta-secondary">See our work →</a>
+                    <a href="contact.html" class="cta-button">Tell us what you need</a>
+                    <a href="#what-we-build" class="cta-secondary">See what we build</a>
                 </div>
+                <p class="motto">The core of your digital future, built on code you can trust.</p>
             </div>
             <div class="hero-graphic" aria-hidden="true">
                 <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -678,47 +685,34 @@
         <!-- Who We Are -->
         <section class="who-we-are">
             <div class="section-inner">
-                <div>
-                    <span class="section-label">01 — WHO WE ARE</span>
-                    <h2>Two developers, one standard.</h2>
-                </div>
-                <p>CipherCore Technologies is a software development company built by developers who understand what businesses actually need — reliable, functional, and affordable digital solutions. We're new, driven, and focused on getting it right.</p>
+                <h2>Who we are</h2>
+                <p>CipherCore Technologies is a software company in Zimbabwe. You deal directly with the people building your system, from the first conversation to launch.</p>
             </div>
         </section>
 
-        <!-- What We Do -->
-        <section class="what-we-do">
+        <!-- What We Build -->
+        <section class="what-we-do" id="what-we-build">
             <div class="section-inner">
-                <span class="section-label">02 — WHAT WE DO</span>
-                <h2>Where we can help</h2>
+                <h2>What we build</h2>
                 <div class="services-grid">
-                    <div class="service-item"><span class="tag">DEV</span>Web Development</div>
-                    <div class="service-item"><span class="tag">DEV</span>Custom Software</div>
-                    <div class="service-item"><span class="tag">SYSTEMS</span>School &amp; Business Portals</div>
-                    <div class="service-item"><span class="tag">SYSTEMS</span>Management Systems</div>
+                    <div class="service-item"><h3>Websites</h3><p>Show people what you offer and how to reach you.</p></div>
+                    <div class="service-item"><h3>School portals</h3><p>Keep results, fees and notices in one place.</p></div>
+                    <div class="service-item"><h3>Management systems</h3><p>Track stock, sales, bookings or records without the paperwork.</p></div>
+                    <div class="service-item"><h3>Something else</h3><p>Describe the task that wastes your time and we’ll discuss a system for it.</p></div>
                 </div>
             </div>
         </section>
 
-        <!-- Why Choose Us -->
+        <!-- How It Works -->
         <section class="why-choose">
             <div class="section-inner">
-                <span class="section-label">03 — WHY CIPHERCORE</span>
-                <h2>What working with us looks like</h2>
-                <div class="why-grid">
-                    <div class="why-item">
-                        <p>Affordable, tailored solutions — no bloated pricing</p>
-                    </div>
-                    <div class="why-item">
-                        <p>Direct communication with the people building your product</p>
-                    </div>
-                    <div class="why-item">
-                        <p>Modern, secure development practices</p>
-                    </div>
-                    <div class="why-item">
-                        <p>Fast turnaround for small-to-medium projects</p>
-                    </div>
-                </div>
+                <h2>How it works</h2>
+                <ol class="why-grid">
+                    <li class="why-item"><h3>1. Tell us the problem</h3><p>Explain what you do and what you need.</p></li>
+                    <li class="why-item"><h3>2. Agree the plan</h3><p>We set out the features, price and timeline in writing.</p></li>
+                    <li class="why-item"><h3>3. Build and test</h3><p>You try the system and tell us what to fix.</p></li>
+                    <li class="why-item"><h3>4. Launch</h3><p>We put it online or set it up for your team.</p></li>
+                </ol>
             </div>
         </section>
 
@@ -726,10 +720,9 @@
         <section class="closing-cta">
             <div class="section-inner">
                 <div>
-                    <span class="section-label">GET STARTED</span>
-                    <h2>Have an idea? Let's build it together.</h2>
+                    <h2>Have a problem software could solve?</h2>
                 </div>
-                <a href="contact.html" class="cta-button">Contact Us</a>
+                <a href="contact.html" class="cta-button">Tell us what you need</a>
             </div>
         </section>
     </main>
