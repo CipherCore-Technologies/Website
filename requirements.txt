@@ -1,9 +1,5 @@
-flask
-gunicorn
- flask-sqlalchemy    # Uncomment when ready for database
- psycopg2-binary     # Uncomment when ready for PostgreSQL
-gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
-
 Flask>=3.0
 Werkzeug>=3.0
 gunicorn>=21.0
+# flask-sqlalchemy    # Uncomment when ready for database
+# psycopg2-binary     # Uncomment when ready for PostgreSQL
