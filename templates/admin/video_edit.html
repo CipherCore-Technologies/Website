@@ -1,0 +1,261 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ 'Edit animation' if video else 'New animation' }}{% endblock %}
+{% block content %}
+<div class="topbar">
+  <div>
+    <span class="eyebrow">// ANIMATION EDITOR</span>
+    <h2>{{ 'Edit animation' if video else 'New animation' }}</h2>
+  </div>
+  <a href="{{ url_for('admin.videos') }}" class="btn">← All animations</a>
+</div>
+
+<form method="post" class="card">
+  <div class="row">
+    <div class="field">
+      <label>Category</label>
+      <select name="category" id="categorySelect" required>
+        <option value="" {% if not video %}selected{% endif %}>— Pick a category —</option>
+        {% set cats = ['tech-explainers','ai-ml','cybersecurity','programming','networking','future-tech','how-tech-works'] %}
+        {% for c in cats %}
+          <option value="{{ c }}" {% if video and video.category == c %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+      </select>
+      <div class="hint">Auto-selected from the filename when you upload a video — change it if needed.</div>
+    </div>
+    <div class="field">
+      <label>Sort order</label>
+      <input type="number" name="sort_order" value="{{ video.sort_order if video and video.sort_order is defined else 0 }}" min="0">
+      <div class="hint">Lower numbers appear first within a category.</div>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Title</label>
+    <input type="text" name="title" id="titleInput" value="{{ video.title if video else '' }}" required>
+  </div>
+
+  <div class="field">
+    <label>Description</label>
+    <input type="text" name="description" id="descriptionInput" value="{{ video.description if video else '' }}">
+  </div>
+
+  <h3 style="font-family:var(--display);font-size:1.05rem;margin:1.5rem 0 .8rem;border-top:1px solid var(--line);padding-top:1.2rem">Standalone video</h3>
+
+  <div class="field">
+    <label>Upload a video file (optional)</label>
+    <input type="file" id="videoFileInput"
+           accept="video/mp4,video/webm,video/quicktime,video/x-m4v,video/ogg,.mp4,.webm,.mov,.m4v,.ogg">
+    <div class="hint">
+      Pick a file from your computer — it's uploaded to <code>static/videos/</code> and the URL, duration, title, category, and description are filled in automatically. Max 500 MB.
+    </div>
+    <div id="uploadStatus" style="margin-top:.5rem;font-family:var(--mono);font-size:.78rem;"></div>
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label>Duration</label>
+      <input type="text" name="duration" id="durationInput" placeholder="e.g. 4:12"
+             value="{{ video.duration if video and video.duration else '' }}">
+    </div>
+    <div class="field">
+      <label>Video URL</label>
+      <input type="text" name="url" id="videoUrlInput" placeholder="https://… or /static/videos/…"
+             value="{{ video.url if video and video.url else '' }}">
+      <div class="hint">You can also paste a YouTube link — it will be embedded automatically.</div>
+    </div>
+  </div>
+
+  <h3 style="font-family:var(--display);font-size:1.05rem;margin:1.5rem 0 .8rem;border-top:1px solid var(--line);padding-top:1.2rem">Series parts (optional)</h3>
+  <p class="hint" style="margin-bottom:1rem">Leave empty for a standalone video. Add rows below to turn this into a multi‑part series.</p>
+
+  <div id="parts">
+    {% if video and video.parts %}
+      {% for part in video.parts %}
+      <div class="row part-row" style="margin-bottom:.6rem">
+        <input type="text" name="part_title" placeholder="Part title" value="{{ part.title }}">
+        <div style="display:grid;grid-template-columns:1fr 2fr auto;gap:.5rem">
+          <input type="text" name="part_duration" placeholder="2:15" value="{{ part.duration }}">
+          <input type="text" name="part_url" placeholder="https://…" value="{{ part.url }}">
+          <button type="button" class="btn sm danger" onclick="this.closest('.part-row').remove()">✕</button>
+        </div>
+      </div>
+      {% endfor %}
+    {% endif %}
+  </div>
+  <button type="button" class="btn sm" onclick="addPart()">＋ Add part</button>
+
+  <div style="margin-top:1.5rem">
+    <button type="submit" class="btn primary">Save animation</button>
+  </div>
+</form>
+
+<script>
+// ============================================================
+//  SERIES PARTS — add row
+// ============================================================
+function addPart() {
+  const wrap = document.getElementById('parts');
+  const row = document.createElement('div');
+  row.className = 'row part-row';
+  row.style.marginBottom = '.6rem';
+  row.innerHTML = `
+    <input type="text" name="part_title" placeholder="Part title">
+    <div style="display:grid;grid-template-columns:1fr 2fr auto;gap:.5rem">
+      <input type="text" name="part_duration" placeholder="2:15">
+      <input type="text" name="part_url" placeholder="https://…">
+      <button type="button" class="btn sm danger" onclick="this.closest('.part-row').remove()">✕</button>
+    </div>`;
+  wrap.appendChild(row);
+}
+</script>
+
+<script>
+// ============================================================
+//  VIDEO FILE UPLOAD + AUTO-FILL
+// ============================================================
+const fileInput        = document.getElementById('videoFileInput');
+const urlInput         = document.getElementById('videoUrlInput');
+const uploadStatus     = document.getElementById('uploadStatus');
+const durationInput    = document.getElementById('durationInput');
+const titleInput       = document.getElementById('titleInput');
+const descriptionInput = document.getElementById('descriptionInput');
+const categorySelect   = document.getElementById('categorySelect');
+
+// ---------- Status line ----------
+function setStatus(text, color) {
+  uploadStatus.textContent = text;
+  uploadStatus.style.color = color || 'var(--ink-soft)';
+}
+
+// "python_tutorial.mp4" → "Python Tutorial"
+function prettyName(filename) {
+  const stem = filename.replace(/\.[^.]+$/, '');
+  const cleaned = stem
+    .replace(/[-_]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return cleaned.replace(/\b\w/g, c => c.toUpperCase());
+}
+
+// Guess a category slug from the filename (returns null if unsure)
+function guessCategory(filename) {
+  const lower = filename.toLowerCase();
+  const map = [
+    ['programming',     /python|java(script)?|code|coding|program|dev|git|api|compiler|function/],
+    ['ai-ml',           /ai|ml|machine.?learning|neural|gpt|chatgpt|llm|transformer|token/],
+    ['cybersecurity',   /cyber|hack|phish|password|firewall|security|malware|virus/],
+    ['networking',      /network|internet|dns|vpn|router|wifi|wi-fi|tcp|ip|http/],
+    ['future-tech',     /quantum|edge|5g|future|emerging|blockchain|ar|vr|robot/],
+    ['how-tech-works',  /cpu|hard.?drive|battery|ram|gpu|hardware|processor|memory/],
+    ['tech-explainers', /explain|how|what|basics|intro|tutorial|guide/],
+  ];
+  for (const [slug, re] of map) {
+    if (re.test(lower)) return slug;
+  }
+  return null;
+}
+
+// Read a video's duration locally from a File object
+function readVideoDuration(file) {
+  return new Promise((resolve) => {
+    const video = document.createElement('video');
+    video.preload = 'metadata';
+    const url = URL.createObjectURL(file);
+    let done = false;
+
+    const finish = (val) => {
+      if (done) return;
+      done = true;
+      URL.revokeObjectURL(url);
+      resolve(val);
+    };
+
+    video.onloadedmetadata = () => {
+      const secs = Math.round(video.duration || 0);
+      finish(formatDuration(secs));
+    };
+    video.onerror = () => finish(null);
+    setTimeout(() => finish(null), 4000);   // some codecs never fire
+    video.src = url;
+  });
+}
+
+// 245 → "4:05", 3725 → "1:02:05"
+function formatDuration(totalSeconds) {
+  if (!isFinite(totalSeconds) || totalSeconds <= 0) return null;
+  const h = Math.floor(totalSeconds / 3600);
+  const m = Math.floor((totalSeconds % 3600) / 60);
+  const s = totalSeconds % 60;
+  if (h > 0) return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  return `${m}:${String(s).padStart(2, '0')}`;
+}
+
+// ---------- Main handler ----------
+fileInput.addEventListener('change', async () => {
+  const file = fileInput.files[0];
+  if (!file) { setStatus('', ''); return; }
+
+  const maxMB = 500;
+  if (file.size > maxMB * 1024 * 1024) {
+    setStatus(`⚠ File is ${(file.size / 1024 / 1024).toFixed(1)} MB — over the ${maxMB} MB limit.`, 'var(--danger)');
+    fileInput.value = '';
+    return;
+  }
+
+  // 1) Read duration locally (instant, no upload yet)
+  setStatus('Reading duration…', 'var(--blue)');
+  const duration = await readVideoDuration(file);
+  if (duration && durationInput && !durationInput.value.trim()) {
+    durationInput.value = duration;
+  }
+
+  // 2) Auto-fill title / category / description — only when empty
+  const guessedTitle = prettyName(file.name);
+  if (titleInput && !titleInput.value.trim()) {
+    titleInput.value = guessedTitle;
+  }
+  if (categorySelect && !categorySelect.value) {
+    const cat = guessCategory(file.name);
+    if (cat && [...categorySelect.options].some(o => o.value === cat)) {
+      categorySelect.value = cat;
+    }
+  }
+  if (descriptionInput && !descriptionInput.value.trim()) {
+    descriptionInput.value = `An animated explainer covering ${guessedTitle.toLowerCase()}.`;
+  }
+
+  // 3) Upload the file
+  const formData = new FormData();
+  formData.append('file', file);
+
+  setStatus(
+    `Uploading "${file.name}" (${(file.size / 1024 / 1024).toFixed(1)} MB)…`,
+    'var(--blue)'
+  );
+
+  try {
+    const res  = await fetch('/admin/videos/upload', { method: 'POST', body: formData });
+    const data = await res.json();
+
+    if (!data.ok) {
+      setStatus('✗ ' + (data.error || 'Upload failed.'), 'var(--danger)');
+      fileInput.value = '';
+      return;
+    }
+
+    // 4) Fill the URL field with the server's unique path
+    urlInput.value = data.url;
+
+    // 5) Summary
+    const bits = [`path: ${data.url}`];
+    if (duration) bits.push(`duration: ${duration}`);
+    if (categorySelect && categorySelect.value) bits.push(`category: ${categorySelect.value}`);
+    setStatus('✓ ' + bits.join(' · '), 'var(--success)');
+
+  } catch (err) {
+    setStatus('✗ Upload failed: ' + err.message, 'var(--danger)');
+    fileInput.value = '';
+  }
+});
+</script>
+{% endblock %}

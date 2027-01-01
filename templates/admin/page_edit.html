@@ -1,0 +1,43 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ 'Edit page' if page else 'New page' }}{% endblock %}
+{% block content %}
+<div class="topbar">
+  <div>
+    <span class="eyebrow">// PAGE EDITOR</span>
+    <h2>{{ 'Edit page' if page else 'New page' }}</h2>
+  </div>
+  <!-- Back button -->
+<a href="{{ url_for('admin.pages') }}" class="btn">← All pages</a>
+</div>
+
+<form method="post" class="card">
+  <div class="row">
+    <div class="field">
+      <label>Slug</label>
+      {% if page %}
+        <input type="text" value="{{ page['slug'] }}" disabled>
+        <div class="hint">Slug can't be changed after creation. URL: <code>/{{ page['slug'] }}.html</code></div>
+      {% else %}
+        <input type="text" name="slug" placeholder="e.g. about" required>
+        <div class="hint">lowercase, no spaces, no .html — becomes <code>/your-slug.html</code></div>
+      {% endif %}
+    </div>
+    <div class="field">
+      <label>Title</label>
+      <input type="text" name="title" value="{{ page['title'] if page else '' }}" required>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Content (HTML)</label>
+    <textarea name="content" placeholder="<h1>Hello</h1>&#10;<p>Your page content…</p>">{{ page['content'] if page else '' }}</textarea>
+    <div class="hint">If you save content here, it replaces the static HTML file at <code>templates/&lt;slug&gt;.html</code> when rendered. Leave empty to keep using the static file.</div>
+  </div>
+
+  <div class="field">
+    <label><input type="checkbox" name="published" {% if not page or page['published'] %}checked{% endif %}> Published</label>
+  </div>
+
+  <button type="submit" class="btn primary">Save page</button>
+</form>
+{% endblock %}

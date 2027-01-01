@@ -1,0 +1,26 @@
+{% extends "admin/base.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<div class="topbar">
+  <div>
+    <span class="eyebrow">// SITE SETTINGS</span>
+    <h2>Settings</h2>
+  </div>
+</div>
+
+<form method="post" class="card">
+  <div class="field">
+    <label>Site name</label>
+    <input type="text" name="site_name" value="{{ site_settings.get('site_name', '') }}">
+  </div>
+  <div class="field">
+    <label>Contact email</label>
+    <input type="email" name="contact_email" value="{{ site_settings.get('contact_email', '') }}">
+  </div>
+  <div class="field">
+    <label>Footer text</label>
+    <input type="text" name="footer_text" value="{{ site_settings.get('footer_text', '') }}">
+  </div>
+  <button type="submit" class="btn primary">Save settings</button>
+</form>
+{% endblock %}

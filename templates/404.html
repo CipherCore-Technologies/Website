@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found — CipherCore Technologies</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #0B0D12;
+            --ink-soft: #4B5566;
+            --paper: #F6F7F9;
+            --paper-raised: #FFFFFF;
+            --line: #E1E4E9;
+            --blue: #1D5FE0;
+            --blue-deep: #0D2E73;
+            --mono: 'IBM Plex Mono', monospace;
+            --display: 'Space Grotesk', sans-serif;
+            --body: 'Inter', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--body);
+            background-color: var(--paper);
+            color: var(--ink);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        a:focus-visible, button:focus-visible {
+            outline: 2px solid var(--blue);
+            outline-offset: 3px;
+        }
+
+        /* ---------- Header ---------- */
+        header {
+            background: var(--ink);
+            color: #ffffff;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .companynamelogo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 0.9rem 0;
+        }
+
+        #logo {
+            height: 50px;
+            width: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #6FA8FF;
+            box-shadow: 0 0 20px rgba(111, 168, 255, 0.3);
+        }
+
+        .brand-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            line-height: 1.15;
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+            font-family: var(--display);
+        }
+
+        .brand-row .cipher { font-size: 1.3rem; font-weight: 600; color: #FFFFFF; }
+        .brand-row .core   { font-size: 1.3rem; font-weight: 600; color: #6FA8FF; }
+
+        .technologies {
+            font-family: var(--mono);
+            font-size: 0.62rem;
+            color: #8A93A3;
+            letter-spacing: 2.5px;
+            margin-top: 2px;
+        }
+
+        .navigation {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+            justify-content: center;
+            flex: 1;
+        }
+
+        .navigation a {
+            color: #C4C9D4;
+            text-decoration: none;
+            padding: 10px 14px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+            border-bottom: 2px solid transparent;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .navigation a:hover {
+            color: #FFFFFF;
+            border-bottom-color: #6FA8FF;
+        }
+
+        /* ---------- 404 Main ---------- */
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+        }
+
+        .error-wrap {
+            text-align: center;
+            max-width: 640px;
+        }
+
+        .error-code {
+            font-family: var(--display);
+            font-size: clamp(5rem, 18vw, 9rem);
+            font-weight: 700;
+            line-height: 1;
+            background: linear-gradient(135deg, var(--ink) 0%, var(--blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .error-eyebrow {
+            display: inline-block;
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            color: var(--blue);
+            margin-bottom: 1rem;
+        }
+
+        .error-wrap h1 {
+            font-family: var(--display);
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.9rem;
+        }
+
+        .error-wrap p {
+            color: var(--ink-soft);
+            font-size: 1.02rem;
+            margin-bottom: 2rem;
+        }
+
+        .error-actions {
+            display: flex;
+            gap: 0.9rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--ink);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0.85rem 1.7rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background 0.2s ease;
+        }
+
+        .cta-button:hover { background: var(--blue-deep); }
+
+        .cta-link {
+            display: inline-block;
+            background: transparent;
+            color: var(--ink);
+            text-decoration: none;
+            padding: 0.85rem 1.7rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 1px solid var(--line);
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .cta-link:hover {
+            border-color: var(--blue);
+            color: var(--blue);
+        }
+
+        /* ---------- Trace divider ---------- */
+        .trace {
+            height: 2px;
+            background: var(--ink);
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .trace::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 50%;
+            height: 1px;
+            background: var(--line);
+        }
+
+        .trace span {
+            position: relative;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--blue);
+        }
+
+        /* ---------- Footer ---------- */
+        footer {
+            background: var(--ink);
+            color: #C4C9D4;
+            padding: 2rem;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1080px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #C4C9D4;
+            text-decoration: none;
+            font-size: 0.88rem;
+        }
+
+        .footer-links a:hover { color: #6FA8FF; }
+
+        .footer-bottom {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            color: #8A93A3;
+        }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 900px) {
+            .navigation { display: none; }
+        }
+
+        @media (max-width: 560px) {
+            header { padding: 0 1.2rem; }
+            main { padding: 2.5rem 1.2rem; }
+            .error-wrap h1 { font-size: 1.6rem; }
+            .footer-content { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="companynamelogo">
+            <img src="{{ url_for('static', filename='images/ciphercore-logo.jpeg') }}" …>
+                 id="logo"
+                 alt="CipherCore Technologies logo"
+                 onerror="this.src='https://via.placeholder.com/50/0B0D12/6FA8FF?text=CC'">
+            <div class="brand-wrapper">
+                <div class="brand-row">
+                    <span class="cipher">Cipher</span><span class="core">Core</span>
+                </div>
+                <span class="technologies">TECHNOLOGIES</span>
+            </div>
+        </div>
+
+        <nav class="navigation">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="/about.html">About</a>
+            <a href="/services.html">Services</a>
+            <a href="/products.html">Products</a>
+            <a href="/portfolio.html">Portfolio</a>
+            <a href="/animations.html">Animations</a>
+            <a href="/contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <div class="trace"><span></span><span></span><span></span></div>
+
+    <main>
+        <div class="error-wrap">
+            <span class="error-eyebrow">// ERROR 404</span>
+            <div class="error-code">404</div>
+            <h1>This page has gone off the grid.</h1>
+            <p>The page you're looking for doesn't exist, was moved, or the link is broken. Let's get you back to somewhere useful.</p>
+            <div class="error-actions">
+                <a href="{{ url_for('public.index') }}" class="cta-button">← Back to Home</a>
+                <a href="/animations.html" class="cta-link">Watch Animations</a>
+            </div>
+        </div>
+    </main>
+
+    <div class="trace"><span></span><span></span><span></span></div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="/blog.html">Blog</a>
+                <a href="/faq.html">FAQ</a>
+                <a href="/careers.html">Careers</a>
+                <a href="/privacy and policy.html">Privacy Policy</a>
+            </div>
+            <span class="footer-bottom">© 2026 CipherCore Technologies</span>
+        </div>
+    </footer>
+</body>
+</html>

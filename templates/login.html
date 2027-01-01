@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in — CipherCore Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B0D12;--ink-soft:#4B5566;--paper:#F6F7F9;--line:#E1E4E9;--blue:#1D5FE0;--blue-deep:#0D2E73;--mono:'IBM Plex Mono',monospace;--display:'Space Grotesk',sans-serif;--body:'Inter',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);display:flex;align-items:center;justify-content:center;min-height:100vh;padding:2rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:2.5rem;max-width:420px;width:100%;box-shadow:0 10px 40px rgba(11,13,18,0.06)}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:1.6rem}
+.brand .dot{width:44px;height:44px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;color:#6FA8FF;font-family:var(--display);font-weight:700;font-size:1.1rem;border:2px solid #6FA8FF}
+.brand h1{font-family:var(--display);font-size:1.2rem;font-weight:600}
+.brand h1 span{color:var(--blue)}
+.eyebrow{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:1.5px;color:var(--blue);margin-bottom:.4rem}
+h2{font-family:var(--display);font-size:1.5rem;font-weight:600;margin-bottom:1.2rem}
+label{display:block;font-size:.85rem;font-weight:500;margin-bottom:.35rem;color:var(--ink)}
+input[type=text],input[type=password]{width:100%;padding:.75rem .9rem;border:1px solid var(--line);border-radius:6px;font-family:var(--body);font-size:.95rem;background:var(--paper);transition:border-color .2s}
+input:focus{outline:none;border-color:var(--blue);background:#fff}
+.field{margin-bottom:1rem}
+button{width:100%;padding:.85rem;background:var(--ink);color:#fff;border:none;border-radius:6px;font-family:var(--body);font-weight:600;font-size:.95rem;cursor:pointer;transition:background .2s}
+button:hover{background:var(--blue-deep)}
+.flash{padding:.75rem 1rem;border-radius:6px;font-size:.88rem;margin-bottom:1rem}
+.flash.danger{background:#FDECEC;color:#8A1F1F;border:1px solid #F5C2C2}
+.flash.success{background:#ECFDF3;color:#0B5A32;border:1px solid #B8E6CC}
+.flash.warning{background:#FFF6E5;color:#7A5A00;border:1px solid #F5E0A6}
+.flash.info{background:#EAF2FE;color:#0D2E73;border:1px solid #C3D8FA}
+.hint{margin-top:1.2rem;font-size:.78rem;color:var(--ink-soft);font-family:var(--mono);text-align:center}
+</style>
+</head>
+<body>
+<form class="card" method="post">
+  <div class="brand">
+    <div class="dot">CC</div>
+    <h1><span>Cipher</span>Core <small style="color:var(--ink-soft);font-weight:400">Admin</small></h1>
+  </div>
+  <span class="eyebrow">// STAFF ACCESS</span>
+  <h2>Sign in to the panel</h2>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}
+      <div class="flash {{ cat }}">{{ msg }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  <div class="field">
+    <label for="username">Username or email</label>
+    <input type="text" id="username" name="username" required autofocus>
+  </div>
+  <div class="field">
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" required>
+  </div>
+  <button type="submit">Sign in →</button>
+
+  <p class="hint">Default: <code>superadmin</code> / <code>ChangeMe123!</code><br>Change it immediately after first login.</p>
+</form>
+</body>
+</html>

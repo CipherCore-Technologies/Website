@@ -329,17 +329,16 @@
             width: 100%;
             font-family: var(--body);
             cursor: pointer;
+            /* anchor reset so <a> cards look identical to the old <button> cards */
+            text-decoration: none;
+            color: var(--ink);
+            display: block;
         }
 
         .category-card:hover {
             transform: translateY(-3px);
             border-color: var(--blue);
             box-shadow: 0 10px 24px rgba(29, 95, 224, 0.08);
-        }
-
-        .category-card.active {
-            border-color: var(--blue);
-            box-shadow: 0 10px 24px rgba(29, 95, 224, 0.12);
         }
 
         .category-icon {
@@ -351,6 +350,7 @@
         .category-card h3 {
             font-size: 1.08rem;
             margin-bottom: 0.4rem;
+            color: var(--ink);
         }
 
         .category-card p {
@@ -385,34 +385,6 @@
 
         .video-library-header h2 {
             font-size: 1.9rem;
-        }
-
-        #currentFilterLabel {
-            font-family: var(--mono);
-            font-size: 0.78rem;
-            color: var(--blue);
-        }
-
-        .clear-filter {
-            display: none;
-            font-family: var(--mono);
-            font-size: 0.75rem;
-            color: var(--ink-soft);
-            background: none;
-            border: 1px solid var(--line);
-            border-radius: 20px;
-            padding: 6px 14px;
-            cursor: pointer;
-            transition: border-color 0.2s ease, color 0.2s ease;
-        }
-
-        .clear-filter:hover {
-            border-color: var(--blue);
-            color: var(--blue);
-        }
-
-        .clear-filter.visible {
-            display: inline-block;
         }
 
         .video-grid {
@@ -895,7 +867,7 @@
 <body>
     <header>
         <div class="companynamelogo">
-            <img src="static/images/ciphercore-logo.jpeg"
+            <img src="/static/images/ciphercore-logo.jpeg"
                  id="logo"
                  alt="CipherCore Technologies logo"
                  onerror="this.src='https://via.placeholder.com/50/0B0D12/6FA8FF?text=CC'">
@@ -907,18 +879,16 @@
             </div>
         </div>
 
-        <!-- Desktop Navigation -->
         <nav class="navigation">
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="services.html">Services</a>
-            <a href="products.html">Products</a>
-            <a href="portfolio.html">Portfolio</a>
-            <a href="animations.html" class="active">Animations</a>
-            <a href="contact.html">Contact</a>
+            <a href="/index.html">Home</a>
+            <a href="/about.html">About</a>
+            <a href="/services.html">Services</a>
+            <a href="/products.html">Products</a>
+            <a href="/portfolio.html">Portfolio</a>
+            <a href="/animations.html" class="active">Animations</a>
+            <a href="/contact.html">Contact</a>
         </nav>
 
-        <!-- Hamburger Button -->
         <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation">
             <span></span>
             <span></span>
@@ -926,18 +896,16 @@
         </button>
     </header>
 
-    <!-- Overlay -->
     <div class="overlay" id="overlay"></div>
 
-    <!-- Side Navigation -->
     <nav class="side-nav" id="sideNav">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="services.html">Services</a>
-        <a href="products.html">Products</a>
-        <a href="portfolio.html">Portfolio</a>
-        <a href="animations.html" class="active">Animations</a>
-        <a href="contact.html">Contact</a>
+        <a href="/index.html">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/services.html">Services</a>
+        <a href="/products.html">Products</a>
+        <a href="/portfolio.html">Portfolio</a>
+        <a href="/animations.html" class="active">Animations</a>
+        <a href="/contact.html">Contact</a>
     </nav>
 
     <div class="trace"><span></span><span></span><span></span></div>
@@ -958,48 +926,54 @@
                 <span class="section-label">01 — WHAT WE COVER</span>
                 <h2>Content categories</h2>
                 <div class="category-grid" id="categoryGrid">
-                    <button class="category-card" data-category="tech-explainers" onclick="filterVideos('tech-explainers')">
+                    <a class="category-card" href="/animations/tech-explainers.html">
                         <span class="category-icon">🎬</span>
                         <h3>Tech Explainers</h3>
                         <p>Breaking down how everyday technology actually works, in plain language.</p>
                         <span class="view-link">View videos →</span>
-                    </button>
-                    <button class="category-card" data-category="ai-ml" onclick="filterVideos('ai-ml')">
+                    </a>
+
+                    <a class="category-card" href="/animations/ai-ml.html">
                         <span class="category-icon">🤖</span>
                         <h3>AI &amp; Machine Learning</h3>
                         <p>Animated walkthroughs of AI concepts, models, and real-world use cases.</p>
                         <span class="view-link">View videos →</span>
-                    </button>
-                    <button class="category-card" data-category="cybersecurity" onclick="filterVideos('cybersecurity')">
+                    </a>
+
+                    <a class="category-card" href="/animations/cybersecurity.html">
                         <span class="category-icon">🔐</span>
                         <h3>Cybersecurity</h3>
                         <p>Visualizing threats, defenses, and best practices for staying secure online.</p>
                         <span class="view-link">View videos →</span>
-                    </button>
-                    <button class="category-card" data-category="programming" onclick="filterVideos('programming')">
+                    </a>
+
+                    <a class="category-card" href="/animations/programming.html">
                         <span class="category-icon">💻</span>
                         <h3>Programming</h3>
                         <p>Coding concepts, languages, and workflows explained step by step.</p>
                         <span class="view-link">View videos →</span>
-                    </button>
-                    <button class="category-card" data-category="networking" onclick="filterVideos('networking')">
+                    </a>
+
+                    <a class="category-card" href="/animations/networking.html">
                         <span class="category-icon">🌐</span>
                         <h3>Networking</h3>
                         <p>How devices, servers, and the internet talk to each other, made visual.</p>
                         <span class="view-link">View videos →</span>
-                    </button>
-                    <button class="category-card" data-category="future-tech" onclick="filterVideos('future-tech')">
+                    </a>
+
+                    <a class="category-card" href="/animations/future-tech.html">
                         <span class="category-icon">📱</span>
                         <h3>Future Technology</h3>
                         <p>Emerging tech trends and what they mean, before they hit the mainstream.</p>
                         <span class="view-link">View videos →</span>
-                    </button>
-                    <button class="category-card" data-category="how-tech-works" onclick="filterVideos('how-tech-works')">
+                    </a>
+
+                    <a class="category-card" href="/animations/how-tech-works.html">
                         <span class="category-icon">⚙️</span>
                         <h3>How Technology Works</h3>
                         <p>Under-the-hood looks at the systems and hardware that power daily life.</p>
                         <span class="view-link">View videos →</span>
-                    </button>
+                    </a>
                 </div>
             </div>
         </section>
@@ -1012,13 +986,9 @@
                 <span class="section-label">02 — WATCH</span>
                 <div class="video-library-header">
                     <h2>Video library</h2>
-                    <div>
-                        <span id="currentFilterLabel"></span>
-                        <button class="clear-filter" id="clearFilterBtn" onclick="filterVideos('all')">Show all ✕</button>
-                    </div>
                 </div>
                 <div class="video-grid" id="videoGrid"></div>
-                <p class="no-videos" id="noVideosMsg">No videos in this category yet — check back soon.</p>
+                <p class="no-videos" id="noVideosMsg">No videos yet — check back soon.</p>
             </div>
         </section>
 
@@ -1066,7 +1036,7 @@
         <section class="closing-note">
             <div class="section-inner">
                 <h2>Want an animated explainer of your own?</h2>
-                <a href="contact.html" class="cta-button">Get in touch →</a>
+                <a href="/contact.html" class="cta-button">Get in touch →</a>
             </div>
         </section>
     </main>
@@ -1075,10 +1045,10 @@
     <footer>
         <div class="footer-content">
             <div class="footer-links">
-                <a href="blog.html">Blog</a>
-                <a href="faq.html">FAQ</a>
-                <a href="careers.html">Careers</a>
-                <a href="privacy and policy.html">Privacy Policy</a>
+                <a href="/blog.html">Blog</a>
+                <a href="/faq.html">FAQ</a>
+                <a href="/careers.html">Careers</a>
+                <a href="/privacy and policy.html">Privacy Policy</a>
             </div>
             <span class="footer-bottom">© 2026 CipherCore Technologies</span>
         </div>
@@ -1097,135 +1067,13 @@
 
     <script>
         /* ---------------------------------------------------------------
-           Video data — edit this list to add, remove, or relink videos.
-           category must match a data-category value on a .category-card.
-
-           Two shapes are supported everywhere — every category can use
-           either, and can mix both:
-           1. A standalone video — just give it a `duration` and `url`.
-           2. A multi-part series — give it a `parts` array instead, where
-              each part has its own title, duration, and url. Parts are
-              shown in the order listed (Part 1, Part 2, ...) and expand
-              inline when the card is clicked. Use this whenever a topic
-              is naturally split into episodes, like "Part 1: Variables"
-              and "Part 2: Data Types" under Programming.
-
-           nextSample() cycles through a handful of freely-licensed public
-           clips (Google's test video bucket) so every series and several
-           standalone videos actually play when clicked — useful for
-           previewing the feature before your real footage is ready. Swap
-           any `url` for your own finished clip when it's ready; entries
-           still set to '#' show as "Coming soon" until you add one.
+           Video catalogue is fetched from /api/videos (managed via
+           /admin/videos). This page shows ALL videos and acts as the
+           category index — each category card links to its own page at
+           /animations/<category>.html.
         ----------------------------------------------------------------*/
-        const SAMPLE = 'https://storage.googleapis.com/gtv-videos-bucket/sample/';
-        const SAMPLE_FILES = [
-            'BigBuckBunny.mp4', 'ElephantsDream.mp4', 'ForBiggerBlazes.mp4',
-            'ForBiggerEscapes.mp4', 'ForBiggerFun.mp4', 'ForBiggerJoyrides.mp4',
-            'ForBiggerMeltdowns.mp4', 'Sintel.mp4', 'SubaruOutbackOnStreetAndDirt.mp4',
-            'TearsOfSteel.mp4', 'VolkswagenGTIReview.mp4', 'WeAreGoingOnBullrun.mp4',
-            'WhatCarCanYouGetForAGrand.mp4'
-        ];
-        let sampleIndex = 0;
-        function nextSample() {
-            const file = SAMPLE_FILES[sampleIndex % SAMPLE_FILES.length];
-            sampleIndex++;
-            return SAMPLE + file;
-        }
 
-        const videos = [
-            { category: 'tech-explainers', title: 'How Wi-Fi Actually Works', duration: '4:12', description: 'From router to device in under five minutes.', url: nextSample() },
-            {
-                category: 'tech-explainers',
-                title: 'What Happens When You Google Something',
-                description: 'A three-part look at what happens the instant you hit search.',
-                parts: [
-                    { title: 'Typing and Autocomplete', duration: '2:15', url: nextSample() },
-                    { title: 'Crawling and Indexing', duration: '3:40', url: nextSample() },
-                    { title: 'Ranking and Results', duration: '3:05', url: nextSample() }
-                ]
-            },
-            { category: 'tech-explainers', title: 'Inside a Smartphone', duration: '6:40', description: 'The components that make your phone work.', url: '#' },
-
-            { category: 'ai-ml', title: 'Neural Networks in 3 Minutes', duration: '3:00', description: 'The building blocks of modern AI, visualized.', url: nextSample() },
-            {
-                category: 'ai-ml',
-                title: 'How ChatGPT-Style Models Work',
-                description: 'A short series breaking down large language models from the ground up.',
-                parts: [
-                    { title: 'Tokens and Embeddings', duration: '4:20', url: nextSample() },
-                    { title: 'Attention, Explained Visually', duration: '5:45', url: nextSample() },
-                    { title: 'From Training to a Chat Reply', duration: '6:10', url: nextSample() }
-                ]
-            },
-            { category: 'ai-ml', title: 'Machine Learning vs. AI', duration: '4:28', description: 'Clearing up the most confused terms in tech.', url: '#' },
-
-            {
-                category: 'cybersecurity',
-                title: 'Anatomy of a Phishing Attack',
-                description: 'How a phishing attempt unfolds, from first contact to payoff.',
-                parts: [
-                    { title: 'The Bait: Crafting the Message', duration: '2:50', url: nextSample() },
-                    { title: 'The Hook: What Happens If You Click', duration: '3:15', url: nextSample() }
-                ]
-            },
-            { category: 'cybersecurity', title: 'What Is a Firewall, Really?', duration: '4:02', description: 'The gatekeeper of your network, explained.', url: '#' },
-            { category: 'cybersecurity', title: 'Password Security Basics', duration: '3:47', description: 'Why "P@ssw0rd123" still isn\'t safe.', url: '#' },
-
-            {
-                category: 'programming',
-                title: 'Python Programming Basics',
-                description: 'A beginner series covering Python fundamentals, one concept at a time.',
-                parts: [
-                    { title: 'What Are Variables?', duration: '4:12', url: nextSample() },
-                    { title: 'Data Types Explained', duration: '5:00', url: nextSample() },
-                    { title: 'Lists and Loops', duration: '6:10', url: nextSample() },
-                    { title: 'Writing Your First Function', duration: '5:30', url: nextSample() }
-                ]
-            },
-            { category: 'programming', title: 'What Is an API?', duration: '4:50', description: 'How apps talk to each other, visualized.', url: '#' },
-            { category: 'programming', title: 'Compilers vs. Interpreters', duration: '5:20', description: 'What actually happens when you run code.', url: '#' },
-            { category: 'programming', title: 'Git Branching Explained', duration: '6:05', description: 'Merge, rebase, and branch — animated.', url: '#' },
-
-            {
-                category: 'networking',
-                title: 'How the Internet Actually Works',
-                description: 'The full round trip a request makes, broken into three stops.',
-                parts: [
-                    { title: 'Your Device to the Router', duration: '2:40', url: nextSample() },
-                    { title: 'Through the ISP and Backbone', duration: '3:10', url: nextSample() },
-                    { title: 'Reaching the Server and Back', duration: '2:50', url: nextSample() }
-                ]
-            },
-            { category: 'networking', title: 'DNS Explained Simply', duration: '4:33', description: 'The internet\'s phonebook, broken down.', url: '#' },
-            { category: 'networking', title: 'What Is a VPN?', duration: '4:15', description: 'Encrypted tunnels, demystified.', url: '#' },
-
-            {
-                category: 'future-tech',
-                title: 'Quantum Computing, Simplified',
-                description: 'Qubits and superposition, broken into three digestible parts.',
-                parts: [
-                    { title: 'What Is a Qubit?', duration: '2:30', url: nextSample() },
-                    { title: 'Superposition and Entanglement', duration: '3:20', url: nextSample() },
-                    { title: 'Real-World Quantum Uses', duration: '3:00', url: nextSample() }
-                ]
-            },
-            { category: 'future-tech', title: 'The Rise of Edge Computing', duration: '4:40', description: 'Why processing is moving closer to you.', url: '#' },
-            { category: 'future-tech', title: 'What Comes After 5G?', duration: '5:10', description: 'A look at what\'s next in connectivity.', url: '#' },
-
-            {
-                category: 'how-tech-works',
-                title: 'How a CPU Processes Instructions',
-                description: 'The fetch-decode-execute cycle, one stage at a time.',
-                parts: [
-                    { title: 'Fetch', duration: '2:10', url: nextSample() },
-                    { title: 'Decode', duration: '2:25', url: nextSample() },
-                    { title: 'Execute', duration: '2:35', url: nextSample() }
-                ]
-            },
-            { category: 'how-tech-works', title: 'How Data Is Stored on a Hard Drive', duration: '5:18', description: 'Spinning platters and magnetic bits explained.', url: '#' },
-            { category: 'how-tech-works', title: 'How Batteries Charge and Discharge', duration: '4:55', description: 'The chemistry behind everyday power.', url: '#' }
-        ];
-
+        // Category display names — single declaration (the duplicate was the fatal bug)
         const categoryNames = {
             'tech-explainers': 'Tech Explainers',
             'ai-ml': 'AI & Machine Learning',
@@ -1236,12 +1084,14 @@
             'how-tech-works': 'How Technology Works'
         };
 
+        // State
+        let videos = [];
+
+        // DOM refs
         const videoGrid = document.getElementById('videoGrid');
         const noVideosMsg = document.getElementById('noVideosMsg');
-        const currentFilterLabel = document.getElementById('currentFilterLabel');
-        const clearFilterBtn = document.getElementById('clearFilterBtn');
-        const categoryCards = document.querySelectorAll('.category-card');
 
+        // ---------- Helpers ----------
         function escapeAttr(str) {
             return String(str)
                 .replace(/&/g, '&amp;')
@@ -1250,16 +1100,20 @@
                 .replace(/>/g, '&gt;');
         }
 
-        function renderVideos(category) {
-            const list = category === 'all'
-                ? videos
-                : videos.filter(v => v.category === category);
+        // ---------- Render ----------
+        function renderVideos(list) {
+            if (!list.length) {
+                videoGrid.innerHTML = '';
+                noVideosMsg.classList.add('visible');
+                return;
+            }
+            noVideosMsg.classList.remove('visible');
 
             videoGrid.innerHTML = list.map((v, i) => {
                 const isSeries = Array.isArray(v.parts);
                 const thumbBadge = isSeries
                     ? `<span class="parts-badge">${v.parts.length} parts</span>`
-                    : `<span class="video-duration">${v.duration}</span>`;
+                    : `<span class="video-duration">${v.duration || ''}</span>`;
 
                 let bottom;
                 if (isSeries) {
@@ -1286,8 +1140,7 @@
                         : `<span class="video-watch-link unavailable">Coming soon</span>`;
                 }
 
-                // The clip used for the little looping preview in the thumbnail —
-                // the video itself for a standalone entry, or Part 1's clip for a series.
+                // Preview clip: the video itself, or Part 1 for a series
                 const previewUrl = isSeries
                     ? (v.parts[0] && v.parts[0].url && v.parts[0].url !== '#' ? v.parts[0].url : null)
                     : (v.url && v.url !== '#' ? v.url : null);
@@ -1313,34 +1166,33 @@
                             ${thumbBadge}
                         </div>
                         <div class="video-info">
-                            <span class="video-tag">${categoryNames[v.category]}</span>
+                            <span class="video-tag">${categoryNames[v.category] || v.category}</span>
                             <h3>${v.title}</h3>
-                            <p>${v.description}</p>
+                            <p>${v.description || ''}</p>
                             ${bottom}
                         </div>
                     </div>
                 `;
             }).join('');
-
-            noVideosMsg.classList.toggle('visible', list.length === 0);
         }
 
         function toggleSeries(index, event) {
             if (event) event.stopPropagation();
             const partsEl = document.getElementById(`series-${index}`);
+            if (!partsEl) return;
             const toggleBtn = partsEl.previousElementSibling;
             partsEl.classList.toggle('open');
             toggleBtn.classList.toggle('open');
         }
 
-        // Play a video in the modal when any playable thumb/button/part is clicked
+        // Click → play in modal
         videoGrid.addEventListener('click', (e) => {
             const target = e.target.closest('[data-url]');
             if (!target) return;
             playVideo(target.dataset.url, target.dataset.title);
         });
 
-        // ---------- Video modal player ----------
+        // ---------- Modal player ----------
         const videoModalOverlay = document.getElementById('videoModalOverlay');
         const videoModalPlayer = document.getElementById('videoModalPlayer');
         const videoModalTitle = document.getElementById('videoModalTitle');
@@ -1359,7 +1211,7 @@
         videoModalPlayer.addEventListener('error', () => {
             if (!videoModalOverlay.classList.contains('open')) return;
             videoModalPlayer.style.display = 'none';
-            videoModalTitle.textContent = 'This clip couldn\'t load — check your connection or try again.';
+            videoModalTitle.textContent = "This clip couldn't load — check your connection or try again.";
             videoModalTitle.classList.add('error');
         });
 
@@ -1381,26 +1233,7 @@
             }
         });
 
-        function filterVideos(category) {
-            categoryCards.forEach(card => {
-                card.classList.toggle('active', card.dataset.category === category);
-            });
-
-            if (category === 'all') {
-                currentFilterLabel.textContent = '';
-                clearFilterBtn.classList.remove('visible');
-            } else {
-                currentFilterLabel.textContent = `Showing: ${categoryNames[category]}`;
-                clearFilterBtn.classList.add('visible');
-            }
-
-            renderVideos(category);
-            document.getElementById('videoLibrary').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-
-        // Initial render — show everything until a category is chosen
-        renderVideos('all');
-
+        // ---------- Mobile menu ----------
         const hamburger = document.getElementById('hamburgerBtn');
         const sideNav = document.getElementById('sideNav');
         const overlay = document.getElementById('overlay');
@@ -1422,17 +1255,31 @@
         hamburger.addEventListener('click', toggleMenu);
         overlay.addEventListener('click', closeMenu);
 
-        // Close menu when a link is clicked
         document.querySelectorAll('.side-nav a').forEach(link => {
             link.addEventListener('click', closeMenu);
         });
 
-        // Close menu on escape key
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && sideNav.classList.contains('open')) {
                 closeMenu();
             }
         });
+
+        // ---------- Boot: fetch the full catalogue once and render it ----------
+        function loadVideos() {
+            fetch('/api/videos')
+                .then(r => r.json())
+                .then(data => {
+                    videos = data.videos;
+                    renderVideos(videos);
+                })
+                .catch(() => {
+                    noVideosMsg.textContent = 'Could not load videos — is the server running?';
+                    noVideosMsg.classList.add('visible');
+                });
+        }
+
+        loadVideos();
     </script>
 </body>
 </html>

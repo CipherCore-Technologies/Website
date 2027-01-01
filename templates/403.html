@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>403 — CipherCore</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B0D12;--ink-soft:#4B5566;--paper:#F6F7F9;--blue:#1D5FE0;--display:'Space Grotesk',sans-serif;--mono:'IBM Plex Mono',monospace;--body:'Inter',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);display:flex;align-items:center;justify-content:center;min-height:100vh;padding:2rem;text-align:center}
+.wrap{max-width:520px}
+.code{font-family:var(--display);font-size:clamp(5rem,18vw,9rem);font-weight:700;line-height:1;background:linear-gradient(135deg,var(--ink),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:1rem}
+h1{font-family:var(--display);font-size:1.8rem;font-weight:700;margin-bottom:.8rem}
+p{color:var(--ink-soft);margin-bottom:1.5rem}
+a{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:.85rem 1.7rem;border-radius:6px;font-weight:600}
+a:hover{background:var(--blue)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="code">403</div>
+  <h1>You don't have permission for that.</h1>
+  <p>This area is restricted to super administrators. If you believe you should have access, contact your site owner.</p>
+  <a href="{{ url_for('admin.dashboard') }}">← Back to dashboard</a>
+</div>
+</body>
+</html>

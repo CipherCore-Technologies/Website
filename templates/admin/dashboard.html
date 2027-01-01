@@ -1,0 +1,44 @@
+{% extends "admin/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="topbar">
+  <div>
+    <span class="eyebrow">// OVERVIEW</span>
+    <h2>Dashboard</h2>
+  </div>
+  <div>
+   <!-- Quick actions -->
+<a href="{{ url_for('admin.page_new') }}"  class="btn">＋ New page</a>
+<a href="{{ url_for('admin.video_new') }}" class="btn primary">＋ New animation</a>
+
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:1.8rem">
+  <div class="card"><span class="eyebrow">Pages</span><div style="font-family:var(--display);font-size:2rem;font-weight:700">{{ stats.pages }}</div><div class="hint">{{ stats.published }} published</div></div>
+  <div class="card"><span class="eyebrow">Animations</span><div style="font-family:var(--display);font-size:2rem;font-weight:700">{{ stats.videos }}</div><div class="hint">in the catalogue</div></div>
+  <div class="card"><span class="eyebrow">Users</span><div style="font-family:var(--display);font-size:2rem;font-weight:700">{{ stats.users }}</div><div class="hint">admin accounts</div></div>
+</div>
+
+<div class="card">
+  <h3 style="font-family:var(--display);font-size:1.1rem;margin-bottom:1rem">Recently updated pages</h3>
+  {% if recent_pages %}
+  <table>
+    <thead><tr><th>Slug</th><th>Title</th><th>Status</th><th>Updated</th></tr></thead>
+    <tbody>
+      {% for p in recent_pages %}
+      <tr>
+        <td><code>{{ p['slug'] }}</code></td>
+        <td>{{ p['title'] }}</td>
+        <td>{% if p['published'] %}<span class="badge green">Published</span>{% else %}<span class="badge gray">Draft</span>{% endif %}</td>
+        <td style="font-family:var(--mono);font-size:.78rem;color:var(--ink-soft)">{{ p['updated_at'][:16].replace('T',' ') }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+ <!-- In the "recent pages" empty state -->
+<p class="hint">No custom pages yet. <a href="{{ url_for('admin.page_new') }}">Create your first one →</a></p>
+  {% endif %}
+</div>
+{% endblock %}

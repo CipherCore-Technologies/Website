@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Admin{% endblock %} — CipherCore</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B0D12;--ink-soft:#4B5566;--paper:#F6F7F9;--paper-raised:#FFFFFF;--line:#E1E4E9;--blue:#1D5FE0;--blue-deep:#0D2E73;--danger:#C0392B;--success:#0B5A32;--mono:'IBM Plex Mono',monospace;--display:'Space Grotesk',sans-serif;--body:'Inter',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);min-height:100vh;display:grid;grid-template-columns:260px 1fr}
+a{color:inherit}
+.sidebar{background:var(--ink);color:#C4C9D4;padding:1.5rem 1rem;display:flex;flex-direction:column;min-height:100vh;position:sticky;top:0;height:100vh}
+.side-brand{display:flex;align-items:center;gap:10px;padding:.5rem .5rem 1.5rem;border-bottom:1px solid #262B36;margin-bottom:1.2rem}
+.side-brand .dot{width:36px;height:36px;border-radius:50%;background:var(--ink);border:2px solid #6FA8FF;color:#6FA8FF;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:.9rem}
+.side-brand h1{font-family:var(--display);font-size:1rem;font-weight:600;color:#fff}
+.side-brand h1 span{color:#6FA8FF}
+.side-nav a{display:block;padding:.7rem .8rem;border-radius:6px;text-decoration:none;font-size:.9rem;font-weight:500;color:#C4C9D4;transition:background .15s,color .15s;margin-bottom:2px}
+.side-nav a:hover{background:#1a1f2c;color:#fff}
+.side-nav a.active{background:var(--blue);color:#fff}
+.side-section{font-family:var(--mono);font-size:.66rem;letter-spacing:1.5px;color:#8A93A3;padding:1rem .8rem .4rem}
+.sidebar .bottom{margin-top:auto;border-top:1px solid #262B36;padding-top:1rem;font-size:.82rem}
+.sidebar .bottom a{color:#C4C9D4;text-decoration:none;display:block;padding:.4rem .8rem}
+.sidebar .bottom a:hover{color:#6FA8FF}
+.sidebar .me{padding:.4rem .8rem;color:#8A93A3;font-family:var(--mono);font-size:.72rem}
+
+.main{min-width:0;padding:2rem}
+.topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.8rem}
+.topbar h2{font-family:var(--display);font-size:1.6rem;font-weight:600}
+.topbar .eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:1.5px;color:var(--blue);display:block;margin-bottom:.3rem}
+.flash{padding:.75rem 1rem;border-radius:6px;font-size:.88rem;margin-bottom:1rem}
+.flash.danger{background:#FDECEC;color:#8A1F1F;border:1px solid #F5C2C2}
+.flash.success{background:#ECFDF3;color:#0B5A32;border:1px solid #B8E6CC}
+.flash.warning{background:#FFF6E5;color:#7A5A00;border:1px solid #F5E0A6}
+.flash.info{background:#EAF2FE;color:#0D2E73;border:1px solid #C3D8FA}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:1.5rem}
+.btn{display:inline-block;padding:.6rem 1.1rem;border-radius:6px;border:1px solid var(--line);background:#fff;color:var(--ink);font-family:var(--body);font-size:.86rem;font-weight:600;text-decoration:none;cursor:pointer;transition:all .15s}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.primary:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.danger{color:var(--danger);border-color:#F5C2C2}
+.btn.danger:hover{background:var(--danger);color:#fff;border-color:var(--danger)}
+.btn.sm{padding:.4rem .8rem;font-size:.78rem}
+
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:.75rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.7rem;letter-spacing:1px;color:var(--ink-soft);text-transform:uppercase}
+tr:hover td{background:#FAFBFC}
+.badge{display:inline-block;font-family:var(--mono);font-size:.68rem;padding:2px 8px;border-radius:20px;letter-spacing:.5px}
+.badge.green{background:#ECFDF3;color:#0B5A32}
+.badge.gray{background:#EEF0F3;color:#4B5566}
+.badge.blue{background:#EAF2FE;color:#0D2E73}
+.badge.amber{background:#FFF6E5;color:#7A5A00}
+.badge.red{background:#FDECEC;color:#8A1F1F}
+
+input[type=text],input[type=email],input[type=password],input[type=url],input[type=number],select,textarea{width:100%;padding:.65rem .8rem;border:1px solid var(--line);border-radius:6px;font-family:var(--body);font-size:.9rem;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,95,224,.12)}
+textarea{min-height:220px;font-family:var(--mono);font-size:.82rem;line-height:1.5}
+label{display:block;font-size:.82rem;font-weight:600;margin-bottom:.4rem}
+.field{margin-bottom:1rem}
+.hint{font-size:.78rem;color:var(--ink-soft);margin-top:.3rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:900px){body{grid-template-columns:1fr}.sidebar{position:static;height:auto;min-height:0}.sidebar .side-nav{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="side-brand">
+    <div class="dot">CC</div>
+    <h1><span>Cipher</span>Core</h1>
+  </div>
+  <nav class="side-nav">
+   <!-- Sidebar -->
+<a href="{{ url_for('admin.dashboard') }}" class="{{ 'active' if request.endpoint == 'admin.dashboard' }}">📊 Dashboard</a>
+<a href="{{ url_for('admin.pages') }}"     class="{{ 'active' if request.endpoint and request.endpoint.startswith('admin.page') }}">📄 Pages</a>
+<a href="{{ url_for('admin.videos') }}"    class="{{ 'active' if request.endpoint and request.endpoint.startswith('admin.video') }}">🎬 Animations</a>
+<a href="{{ url_for('admin.settings') }}"  class="{{ 'active' if request.endpoint == 'admin.settings' }}">⚙️ Settings</a>
+
+{% if current_user and current_user['role'] == 'super_admin' %}
+  <div class="side-section">SUPER ADMIN</div>
+  <a href="{{ url_for('users.index') }}" class="{{ 'active' if request.endpoint and request.endpoint.startswith('users.') }}">👥 Users</a>
+{% endif %}
+
+
+  </nav>
+  <div class="bottom">
+   <!-- Bottom -->
+<a href="{{ url_for('public.index') }}" target="_blank">↗ View site</a>
+<a href="{{ url_for('logout') }}">↩ Sign out</a>
+  </div>
+</aside>
+
+<main class="main">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}
+      <div class="flash {{ cat }}">{{ msg }}</div>
+    {% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>
