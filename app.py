@@ -33,6 +33,10 @@ def create_app():
     )
     app.secret_key = os.environ.get('SECRET_KEY', 'dev-secret-key-change-this')
 
+    # Session cookie settings — important for Render (HTTPS)
+    app.config['SESSION_COOKIE_SECURE'] = os.environ.get('RENDER', '') == 'true'
+    app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
+
     # Upload config — must come AFTER `app` exists
     app.config['MAX_CONTENT_LENGTH'] = 500 * 1024 * 1024   # 500 MB max per upload
     UPLOAD_DIR = os.path.join(
@@ -95,10 +99,12 @@ def create_app():
 
 
 # ----------------------------------------------------------------------
-# Bootstrap
+# Bootstrap — init the DB inside the app context so `instance/` exists
 # ----------------------------------------------------------------------
-init_db()
 app = create_app()
+
+with app.app_context():
+    init_db()
 
 
 if __name__ == '__main__':
