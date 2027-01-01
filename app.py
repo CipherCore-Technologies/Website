@@ -1,8 +1,4 @@
-"""CipherCore Technologies — Flask application entry point.
-
-Run:    python app.py
-Visit:  http://127.0.0.1:5000/
-"""
+"""CipherCore Technologies — Flask application entry point."""
 import os
 
 from flask import Flask
