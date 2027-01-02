@@ -521,6 +521,9 @@
         .detail a { display: inline-block; margin-top: 0.8rem; color: var(--blue); }
         .closing-note .cta-link { font: 600 0.92rem var(--body); background: var(--ink); color: #FFFFFF; padding: 13px 26px; border: 0; border-radius: 4px; }
         .closing-note .cta-link:hover { background: var(--blue); color: #FFFFFF; }
+        .svc.wait { opacity: 0; }
+        .svc.in { animation: arrive 0.6s ease backwards; }
+        @keyframes arrive { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
         @keyframes open { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
         @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
     </style>
@@ -651,6 +654,21 @@
                 document.getElementById(btn.dataset.open).scrollIntoView({ block: 'nearest' });
             });
         });
+
+        const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if ('IntersectionObserver' in window && !calm) {
+            const watcher = new IntersectionObserver(entries => {
+                entries.filter(e => e.isIntersecting).forEach((e, i) => {
+                    e.target.style.animationDelay = (i * 0.15) + 's';
+                    e.target.classList.replace('wait', 'in');
+                    watcher.unobserve(e.target);
+                });
+            }, { threshold: 0.2 });
+            document.querySelectorAll('.svc').forEach(card => {
+                card.classList.add('wait');
+                watcher.observe(card);
+            });
+        }
 
         const hamburger = document.getElementById('hamburgerBtn');
         const sideNav = document.getElementById('sideNav');
