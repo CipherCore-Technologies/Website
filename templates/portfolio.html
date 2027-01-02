@@ -580,6 +580,30 @@
                 right: -240px;
             }
         }
+    
+        /* ---------- Project panels ---------- */
+        .proj-list { display: grid; gap: 2rem; }
+        .proj { display: grid; grid-template-columns: 1fr 1.6fr; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--paper-raised); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .proj:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(29,95,224,0.12); }
+        .preview { display: flex; align-items: center; justify-content: center; min-height: 200px; background: linear-gradient(135deg, var(--ink), var(--blue-deep)); }
+        .preview svg { width: 90px; height: 90px; fill: none; stroke: #6FA8FF; stroke-width: 1.2; }
+        .proj-body { padding: 1.8rem; }
+        .status { display: inline-block; font-size: 0.78rem; font-weight: 600; color: var(--blue); background: rgba(29,95,224,0.1); padding: 3px 12px; border-radius: 20px; margin-bottom: 0.8rem; }
+        .proj p { color: var(--ink-soft); }
+        .proj summary { cursor: pointer; color: var(--blue); margin-top: 0.9rem; font-weight: 600; font-size: 0.9rem; }
+        .more-info { padding-top: 0.6rem; animation: rise 0.3s ease; }
+        .more-info ul { margin-left: 1.1rem; }
+        .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0.8rem; }
+        .tools span { font-size: 0.8rem; border: 1px solid var(--line); border-radius: 20px; padding: 4px 12px; background: var(--paper); }
+        .visit, .ending a { display: inline-block; margin-top: 1rem; background: var(--ink); color: #FFFFFF; padding: 11px 22px; border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+        .visit:hover, .ending a:hover { background: var(--blue); }
+        .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 1.2rem; }
+        .ending { text-align: center; }
+        .wait { opacity: 0; }
+        .proj.in, .in .tools span { animation: rise 0.6s ease backwards; }
+        @keyframes rise { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+        @media (max-width: 700px) { .proj { grid-template-columns: 1fr; } .preview { min-height: 140px; } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
     </style>
 </head>
 <body>
@@ -635,83 +659,57 @@
     <main>
         <!-- Portfolio Hero -->
         <section class="portfolio-hero">
-            <h1>Our work.</h1>
-            <p class="subheadline">We're a new company — but here's what we're working on and capable of.</p>
+            <h1>Our work</h1>
+            <p class="subheadline">Client work, collaboration and our own project. Open each one to see more.</p>
         </section>
 
         <div class="trace"><span></span><span></span><span></span></div>
 
-        <!-- Projects -->
         <section class="projects">
-            <div class="section-inner">
-                <span class="section-label">01 — PROJECTS</span>
-                <h2>What we're building.</h2>
-                <div class="project-grid">
-                    <!-- School Portal -->
-                    <div class="project-card">
-                        <span class="badge current">CURRENTLY BUILDING</span>
-                        <h3>School Portal</h3>
-                        <div class="project-type">Web Application</div>
-                        <p>A school portal for high schools to digitalize student records and results in Binga. Built to streamline administration and improve communication between schools, students, and parents.</p>
-                        <div class="tech-stack">
-                            <span>Python</span>
-                            <span>Flask</span>
-                            <span>MySQL</span>
-                            <span>HTML</span>
-                            <span>CSS</span>
-                        </div>
+            <div class="section-inner proj-list">
+                <article class="proj">
+                    <div class="preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-4l2-5h14l2 5v4z"/><path d="M3 12h18M6 16v3M18 16v3"/></svg></div>
+                    <div class="proj-body">
+                        <span class="status">In progress</span>
+                        <h2>Website for a mobile car wash</h2>
+                        <p>Client work. We’re building a website where customers can see the services and get in touch to book a wash.</p>
+                        <details><summary>Project details</summary><div class="more-info"><ul><li>Services shown clearly</li><li>A way to get in touch and book</li><li>Designed to work on phones</li></ul></div></details>
+                        
                     </div>
-
-                    <!-- Innovation Hub -->
-                    <div class="project-card">
-                        <span class="badge">COLLABORATIVE PROJECT</span>
-                        <h3>Innovation Hub Platform</h3>
-                        <div class="project-type">Web Platform</div>
-                        <p>Collaborated with peers to design and implement an innovation hub platform that encourages idea sharing and project incubation within the university community.</p>
-                        <div class="tech-stack">
-                            <span>Python</span>
-                            <span>Django</span>
-                            <span>SQLite</span>
-                            <span>HTML</span>
-                            <span>CSS</span>
-                        </div>
-                        <a href="https://lupane-state-university-innovation-hub.onrender.com/" target="_blank" class="project-link">View project →</a>
+                </article>
+                <article class="proj">
+                    <div class="preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11v1h6v-1a6 6 0 0 0-3-11z"/></svg></div>
+                    <div class="proj-body">
+                        <span class="status">Live · Collaboration</span>
+                        <h2>Innovation Hub Platform</h2>
+                        <p>Built with fellow students to share ideas and support new projects in the university community.</p>
+                        <details><summary>Project details</summary><div class="more-info"><ul><li>Sharing ideas</li><li>Supporting project incubation</li></ul><div class="tools"><span>Python</span><span>Django</span><span>SQLite</span><span>HTML</span><span>CSS</span></div></div></details>
+                        <a class="visit" href="https://lupane-state-university-innovation-hub.onrender.com/">Visit the hub</a>
                     </div>
-                </div>
+                </article>
+                <article class="proj">
+                    <div class="preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+                    <div class="proj-body">
+                        <span class="status">In progress</span>
+                        <h2>School Portal</h2>
+                        <p>Designed to keep high school student records and results in one place, and to help schools, students and parents communicate.</p>
+                        <details><summary>Project details</summary><div class="more-info"><ul><li>Student records and results</li><li>School administration</li><li>Communication with students and parents</li></ul><div class="tools"><span>Python</span><span>Flask</span><span>MySQL</span><span>HTML</span><span>CSS</span></div></div></details>
+                        
+                    </div>
+                </article>
             </div>
         </section>
 
-        <div class="trace"><span></span><span></span><span></span></div>
-
-        <!-- Case Studies -->
-        <section class="case-studies">
-            <div class="section-inner">
-                <span class="section-label">02 — CASE STUDIES</span>
-                <h2>Client work in progress.</h2>
-                <p>We're currently building our first client case studies. If you're interested in being featured here, we'd love to work with you.</p>
-                <a href="contact.html" class="cta-link">Start a project →</a>
-            </div>
-        </section>
-
-        <!-- Technologies -->
         <section class="technologies-section">
             <div class="section-inner">
-                <span class="section-label">03 — TECHNOLOGIES</span>
-                <h2>What we work with.</h2>
-                <div class="tech-grid">
-                    <span class="tech-tag">Python</span>
-                    <span class="tech-tag">Flask</span>
-                    <span class="tech-tag">Django</span>
-                    <span class="tech-tag">JavaScript</span>
-                    <span class="tech-tag">HTML</span>
-                    <span class="tech-tag">CSS</span>
-                    <span class="tech-tag">MySQL</span>
-                    <span class="tech-tag">PostgreSQL</span>
-                    <span class="tech-tag">SQLite</span>
-                    <span class="tech-tag">Git</span>
-                    <span class="tech-tag">REST APIs</span>
-                </div>
+                <h2>What we work with</h2>
+                <div class="groups"><div class="group"><h3>Back end</h3><div class="tools"><span>Python</span><span>Flask</span><span>Django</span><span>REST APIs</span></div></div><div class="group"><h3>Front end</h3><div class="tools"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></div><div class="group"><h3>Databases</h3><div class="tools"><span>MySQL</span><span>PostgreSQL</span><span>SQLite</span></div></div><div class="group"><h3>Tools</h3><div class="tools"><span>Git</span></div></div></div>
             </div>
+        </section>
+
+        <section class="ending">
+            <h2>Have a project in mind?</h2>
+            <a href="contact.html">Start a project</a>
         </section>
     </main>
 
@@ -729,6 +727,22 @@
     </footer>
 
     <script>
+        const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if ('IntersectionObserver' in window && !calm) {
+            const watcher = new IntersectionObserver(entries => {
+                entries.filter(e => e.isIntersecting).forEach(e => {
+                    e.target.querySelectorAll('.tools span').forEach((t, i) => t.style.animationDelay = (i * 0.1) + 's');
+                    e.target.classList.remove('wait');
+                    e.target.classList.add('in');
+                    watcher.unobserve(e.target);
+                });
+            }, { threshold: 0.15 });
+            document.querySelectorAll('.proj, .group').forEach(el => {
+                el.classList.add('wait');
+                watcher.observe(el);
+            });
+        }
+
         const hamburger = document.getElementById('hamburgerBtn');
         const sideNav = document.getElementById('sideNav');
         const overlay = document.getElementById('overlay');
