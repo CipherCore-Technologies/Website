@@ -1,5 +1,5 @@
 """Public pages and the video API."""
-from flask import Blueprint, abort, jsonify, render_template, request
+from flask import Blueprint, abort, jsonify, redirect, render_template, request
 
 from db import get_db, row_to_video
 
@@ -30,9 +30,7 @@ def page(page):
 
 @public_bp.route('/animations/<category>.html')
 def category_page(category):
-    if category not in CATEGORIES:
-        abort(404)
-    return render_template('animations_category.html', category=category)
+    return redirect('/animations.html')
 
 
 @public_bp.route('/api/videos')
