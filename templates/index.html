@@ -601,6 +601,33 @@
                 right: -240px;
             }
         }
+    
+        /* ---------- Example screen, cards, motion ---------- */
+        .demo { background: var(--paper-raised); border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: 10px; padding: 1.1rem; box-shadow: 0 18px 40px rgba(29,95,224,0.12); min-height: 270px; min-width: 0; }
+        .demo-top { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--ink-soft); margin-bottom: 0.8rem; }
+        .demo-tabs { display: flex; gap: 6px; margin-bottom: 0.8rem; }
+        .demo-tabs button { font: 600 0.82rem var(--body); padding: 7px 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--ink); cursor: pointer; }
+        .demo-tabs button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #FFFFFF; }
+        .demo-panel { width: 100%; border-collapse: collapse; font-size: 0.85rem; animation: rise 0.35s ease; }
+        .demo-panel[hidden] { display: none; }
+        .demo-panel th, .demo-panel td { text-align: left; padding: 10px 4px; border-bottom: 1px solid var(--line); }
+        .services-grid { align-items: stretch; }
+        .service-item summary { cursor: pointer; list-style: none; }
+        .service-item summary::-webkit-details-marker { display: none; }
+        .service-item svg { width: 30px; height: 30px; fill: none; stroke: var(--blue); stroke-width: 1.6; margin-bottom: 0.7rem; }
+        .more::after { content: "Learn more +"; display: block; margin-top: 0.8rem; color: var(--blue); font-size: 0.85rem; }
+        details[open] .more::after { content: "Show less −"; }
+        .detail { margin-top: 0.9rem; font-size: 0.9rem; font-weight: 400; animation: rise 0.35s ease; }
+        .detail ul { margin: 0.5rem 0 0.7rem 1.1rem; }
+        .detail a { color: var(--blue); }
+        .why-item { transition: border-color 0.4s ease, transform 0.4s ease; }
+        .why-grid.run .why-item { border-top-color: var(--blue); animation: rise 0.5s ease both; }
+        .why-grid.run .why-item:nth-child(2) { animation-delay: 0.25s; }
+        .why-grid.run .why-item:nth-child(3) { animation-delay: 0.5s; }
+        .why-grid.run .why-item:nth-child(4) { animation-delay: 0.75s; }
+        @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+        @media (max-width: 860px) { .hero .demo { width: 100%; } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
     </style>
 </head>
 <body>
@@ -665,18 +692,14 @@
                 </div>
                 <p class="motto">The core of your digital future, built on code you can trust.</p>
             </div>
-            <div class="hero-graphic" aria-hidden="true">
-                <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="100" cy="100" r="70" stroke="#E1E4E9" stroke-width="1.5"/>
-                    <path d="M100 30 A70 70 0 0 1 100 170" stroke="#0B0D12" stroke-width="6" stroke-linecap="round"/>
-                    <path d="M100 55 A45 45 0 0 1 100 145" stroke="#1D5FE0" stroke-width="4" stroke-linecap="round"/>
-                    <circle cx="100" cy="100" r="7" fill="#1D5FE0"/>
-                    <line x1="107" y1="100" x2="150" y2="100" stroke="#1D5FE0" stroke-width="2"/>
-                    <line x1="150" y1="100" x2="150" y2="80" stroke="#1D5FE0" stroke-width="2"/>
-                    <circle cx="150" cy="80" r="3" fill="#0B0D12"/>
-                    <line x1="130" y1="100" x2="130" y2="125" stroke="#1D5FE0" stroke-width="2"/>
-                    <circle cx="130" cy="125" r="3" fill="#0B0D12"/>
-                </svg>
+            <div class="demo">
+                <div class="demo-top"><span>Example screen</span><span>Made-up data</span></div>
+                <div class="demo-tabs">
+                    <button type="button" aria-pressed="true" data-panel="demo-school">School</button>
+                    <button type="button" aria-pressed="false" data-panel="demo-stock">Stock</button>
+                    <button type="button" aria-pressed="false" data-panel="demo-booking">Bookings</button>
+                </div>
+                <table id="demo-school" class="demo-panel"><thead><tr><th>Student</th><th>Result</th><th>Fees</th></tr></thead><tbody><tr><td>Student A</td><td>78%</td><td>Paid</td></tr><tr><td>Student B</td><td>64%</td><td>Due</td></tr><tr><td>Student C</td><td>85%</td><td>Paid</td></tr></tbody></table><table id="demo-stock" class="demo-panel" hidden><thead><tr><th>Item</th><th>In stock</th><th>Status</th></tr></thead><tbody><tr><td>Cement</td><td>40 bags</td><td>Fine</td></tr><tr><td>Paint</td><td>3 tins</td><td>Reorder</td></tr><tr><td>Nails</td><td>12 kg</td><td>Fine</td></tr></tbody></table><table id="demo-booking" class="demo-panel" hidden><thead><tr><th>Time</th><th>Customer</th><th>Service</th></tr></thead><tbody><tr><td>09:00</td><td>Customer A</td><td>Car wash</td></tr><tr><td>10:30</td><td>Customer B</td><td>Repair</td></tr><tr><td>14:00</td><td>Customer C</td><td>Consultation</td></tr></tbody></table>
             </div>
         </section>
 
@@ -695,10 +718,22 @@
             <div class="section-inner">
                 <h2>What we build</h2>
                 <div class="services-grid">
-                    <div class="service-item"><h3>Websites</h3><p>Show people what you offer and how to reach you.</p></div>
-                    <div class="service-item"><h3>School portals</h3><p>Keep results, fees and notices in one place.</p></div>
-                    <div class="service-item"><h3>Management systems</h3><p>Track stock, sales, bookings or records without the paperwork.</p></div>
-                    <div class="service-item"><h3>Something else</h3><p>Describe the task that wastes your time and we’ll discuss a system for it.</p></div>
+                    <details class="service-item">
+                        <summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg><h3>Websites</h3><p>Show people what you offer and how to reach you.</p><span class="more"></span></summary>
+                        <div class="detail"><p>For any business or organisation that wants to be found online.</p><ul><li>Pages about your services</li><li>Contact form</li><li>Works on phones</li></ul><a href="contact.html">Ask about this</a></div>
+                    </details>
+                    <details class="service-item">
+                        <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg><h3>School portals</h3><p>Keep results, fees and notices in one place.</p><span class="more"></span></summary>
+                        <div class="detail"><p>For schools and colleges.</p><ul><li>Student results</li><li>Fee records</li><li>Notices for parents</li></ul><a href="contact.html">Ask about this</a></div>
+                    </details>
+                    <details class="service-item">
+                        <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>Management systems</h3><p>Track stock, sales, bookings or records without the paperwork.</p><span class="more"></span></summary>
+                        <div class="detail"><p>For shops, service providers and institutions.</p><ul><li>Stock and sales tracking</li><li>Bookings</li><li>Reports</li></ul><a href="contact.html">Ask about this</a></div>
+                    </details>
+                    <details class="service-item">
+                        <summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><h3>Something else</h3><p>Describe the task that wastes your time and we’ll discuss a system for it.</p><span class="more"></span></summary>
+                        <div class="detail"><p>For needs that don’t fit the other three.</p><ul><li>We listen to how you work</li><li>We suggest what to build</li><li>You decide whether to go ahead</li></ul><a href="contact.html">Ask about this</a></div>
+                    </details>
                 </div>
             </div>
         </section>
@@ -741,6 +776,20 @@
     </footer>
 
     <script>
+        document.querySelectorAll('.demo-tabs button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.demo-tabs button').forEach(b => b.setAttribute('aria-pressed', b === btn));
+                document.querySelectorAll('.demo-panel').forEach(p => p.hidden = p.id !== btn.dataset.panel);
+            });
+        });
+        const steps = document.querySelector('.why-grid');
+        if ('IntersectionObserver' in window) {
+            const watcher = new IntersectionObserver(([entry]) => {
+                if (entry.isIntersecting) { steps.classList.add('run'); watcher.disconnect(); }
+            }, { threshold: 0.3 });
+            watcher.observe(steps);
+        }
+
         const hamburger = document.getElementById('hamburgerBtn');
         const sideNav = document.getElementById('sideNav');
         const overlay = document.getElementById('overlay');
