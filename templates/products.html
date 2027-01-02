@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Products — CipherCore Technologies</title>
+    <title>Solutions — CipherCore Technologies</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
@@ -292,14 +292,14 @@
             margin-bottom: 0.5rem;
         }
 
-        /* ---------- Products Hero ---------- */
-        .products-hero {
+        /* ---------- Services Hero ---------- */
+        .services-hero {
             padding: 5rem 2rem 4rem;
             max-width: 1100px;
             margin: 0 auto;
         }
 
-        .products-hero h1 {
+        .services-hero h1 {
             font-family: var(--display);
             font-size: 3.2rem;
             font-weight: 700;
@@ -309,166 +309,52 @@
             margin-bottom: 1.2rem;
         }
 
-        .products-hero .subheadline {
+        .services-hero .subheadline {
             font-size: 1.15rem;
             color: var(--ink-soft);
             max-width: 50ch;
         }
 
-        /* ---------- Product Carousel ---------- */
-        .products-carousel {
+        /* ---------- Services List ---------- */
+        .services-list {
             background: var(--paper-raised);
             border-top: 1px solid var(--line);
             border-bottom: 1px solid var(--line);
-            overflow: hidden;
-            position: relative;
         }
 
-        .carousel-wrapper {
-            position: relative;
-            overflow: hidden;
+        .service-item {
+            padding: 2.5rem 0;
+            border-bottom: 1px solid var(--line);
+            display: grid;
+            grid-template-columns: 1fr 2.5fr;
+            gap: 2rem;
         }
 
-        .carousel-track {
-            display: flex;
-            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            gap: 1.5rem;
-            padding: 2rem 0;
+        .service-item:last-child {
+            border-bottom: none;
         }
 
-        .carousel-track.paused {
-            transition: none;
-        }
-
-        .product-card {
-            flex: 0 0 calc(25% - 1.125rem);
-            background: var(--paper);
-            border: 1px solid var(--line);
-            border-radius: 8px;
-            padding: 1.5rem;
-            transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
-            min-height: 200px;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .product-card:hover {
-            border-color: var(--blue);
-            box-shadow: 0 4px 20px rgba(29, 95, 224, 0.08);
-            transform: translateY(-2px);
-        }
-
-        .product-card .product-number {
-            font-family: var(--mono);
-            font-size: 0.65rem;
-            color: var(--blue);
-            letter-spacing: 1.5px;
-            display: block;
-            margin-bottom: 0.4rem;
-        }
-
-        .product-card h3 {
-            font-family: var(--display);
-            font-size: 1.15rem;
-            font-weight: 600;
-            color: var(--ink);
-            letter-spacing: -0.2px;
-            margin-bottom: 0.4rem;
-        }
-
-        .product-card p {
-            font-size: 0.9rem;
-            color: var(--ink-soft);
-            line-height: 1.5;
-            flex: 1;
-        }
-
-        .product-card .enquire-link {
-            display: inline-block;
-            margin-top: 0.8rem;
+        .service-item .service-number {
             font-family: var(--mono);
             font-size: 0.75rem;
             color: var(--blue);
-            text-decoration: none;
-            border-bottom: 2px solid var(--blue);
-            padding-bottom: 2px;
-            transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-            align-self: flex-start;
+            letter-spacing: 1.5px;
+            display: block;
+            margin-bottom: 0.3rem;
         }
 
-        .product-card .enquire-link:hover {
-            color: var(--ink);
-            border-color: var(--ink);
-            transform: translateX(4px);
-        }
-
-        /* Carousel Controls */
-        .carousel-btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(255, 255, 255, 0.95);
-            border: 1px solid var(--line);
-            border-radius: 50%;
-            width: 44px;
-            height: 44px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
+        .service-item h3 {
+            font-family: var(--display);
             font-size: 1.4rem;
+            font-weight: 600;
             color: var(--ink);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-            z-index: 10;
+            letter-spacing: -0.2px;
         }
 
-        .carousel-btn:hover {
-            border-color: var(--blue);
-            background: #ffffff;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
-            color: var(--blue);
-        }
-
-        .carousel-btn.prev {
-            left: -22px;
-        }
-
-        .carousel-btn.next {
-            right: -22px;
-        }
-
-        .carousel-btn:disabled {
-            opacity: 0.3;
-            cursor: not-allowed;
-        }
-
-        .carousel-indicators {
-            display: flex;
-            justify-content: center;
-            gap: 0.5rem;
-            padding: 1.5rem 0 0.5rem;
-        }
-
-        .carousel-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            border: none;
-            background: var(--line);
-            cursor: pointer;
-            transition: background 0.3s ease, transform 0.3s ease;
-            padding: 0;
-        }
-
-        .carousel-dot.active {
-            background: var(--blue);
-            transform: scale(1.2);
-        }
-
-        .carousel-dot:hover {
-            background: var(--blue);
-            transform: scale(1.1);
+        .service-item p {
+            font-size: 1.02rem;
+            color: var(--ink-soft);
+            max-width: 52ch;
         }
 
         /* ---------- Closing Note ---------- */
@@ -545,41 +431,28 @@
         }
 
         /* ---------- Responsive ---------- */
-        @media (max-width: 1024px) {
-            .product-card {
-                flex: 0 0 calc(33.333% - 1rem);
-            }
-        }
-
         @media (max-width: 860px) {
-            .products-hero h1 {
+            .services-hero h1 {
                 font-size: 2.4rem;
             }
 
-            .product-card {
-                flex: 0 0 calc(50% - 0.75rem);
+            .service-item {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+                padding: 2rem 0;
             }
 
+            .service-item p {
+                max-width: 100%;
+            }
+
+            /* Show hamburger on tablet and below */
             .hamburger {
                 display: flex;
             }
 
             .navigation {
                 display: none;
-            }
-
-            .carousel-btn {
-                width: 36px;
-                height: 36px;
-                font-size: 1.1rem;
-            }
-
-            .carousel-btn.prev {
-                left: -10px;
-            }
-
-            .carousel-btn.next {
-                right: -10px;
             }
         }
 
@@ -596,36 +469,24 @@
                 padding: 2.5rem 1.2rem;
             }
 
-            .products-hero {
+            .services-hero {
                 padding: 3rem 1.2rem 2.5rem;
             }
 
-            .products-hero h1 {
+            .services-hero h1 {
                 font-size: 2rem;
             }
 
-            .product-card {
-                flex: 0 0 100%;
-                padding: 1.2rem;
-                min-height: 160px;
+            .service-item h3 {
+                font-size: 1.2rem;
             }
 
-            .carousel-track {
-                gap: 1rem;
+            .service-item p {
+                font-size: 0.95rem;
             }
 
-            .carousel-btn {
-                width: 30px;
-                height: 30px;
-                font-size: 0.9rem;
-            }
-
-            .carousel-btn.prev {
-                left: -6px;
-            }
-
-            .carousel-btn.next {
-                right: -6px;
+            .closing-note p {
+                font-size: 1rem;
             }
 
             .footer-content {
@@ -638,6 +499,50 @@
                 right: -240px;
             }
         }
+    
+        /* ---------- Interactive services ---------- */
+        .needs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.8rem; }
+        .needs button { font: 600 0.9rem var(--body); padding: 11px 18px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper-raised); color: var(--ink); cursor: pointer; }
+        .needs button:hover, .needs button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #FFFFFF; }
+        .svc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.2rem; align-items: start; }
+        .svc { border: 1px solid var(--line); border-radius: 8px; padding: 1.5rem; background: var(--paper-raised); scroll-margin-top: 100px; transition: transform 0.2s ease, border-color 0.2s ease; }
+        .svc:hover { transform: translateY(-3px); border-color: var(--blue); }
+        .svc.picked { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(29,95,224,0.18); }
+        .svc summary { cursor: pointer; list-style: none; }
+        .svc summary::-webkit-details-marker { display: none; }
+        .svc svg { width: 32px; height: 32px; fill: none; stroke: var(--blue); stroke-width: 1.6; margin-bottom: 0.8rem; }
+        .svc h3 { font-family: var(--display); font-size: 1.25rem; margin-bottom: 0.4rem; }
+        .svc p { color: var(--ink-soft); font-size: 0.95rem; }
+        .more::after { content: "Learn more +"; display: block; margin-top: 0.9rem; color: var(--blue); font-size: 0.85rem; }
+        .svc[open] .more::after { content: "Show less −"; }
+        .detail { margin-top: 1rem; font-size: 0.92rem; animation: open 0.3s ease; }
+        .detail h4 { font-size: 0.9rem; margin: 0.6rem 0 0.2rem; }
+        .detail ul { margin-left: 1.1rem; }
+        .detail a { display: inline-block; margin-top: 0.8rem; color: var(--blue); }
+        .closing-note .cta-link { font: 600 0.92rem var(--body); background: var(--ink); color: #FFFFFF; padding: 13px 26px; border: 0; border-radius: 4px; }
+        .closing-note .cta-link:hover { background: var(--blue); color: #FFFFFF; }
+        .svc.wait { opacity: 0; }
+        .svc.in { animation: arrive 0.6s ease backwards; }
+        @keyframes arrive { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+        @keyframes open { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+    
+        /* ---------- Industry tabs ---------- */
+        .tabs { display: grid; grid-template-columns: repeat(6, 1fr); border-bottom: 2px solid var(--line); }
+        .tabs button { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 1rem 0.4rem; background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -2px; font: 600 0.9rem var(--body); color: var(--ink-soft); cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease; }
+        .tabs svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+        .tabs button:hover { color: var(--blue); }
+        .tabs button[aria-selected="true"] { color: var(--blue); border-bottom-color: var(--blue); }
+        .panel { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; padding: 2.5rem 0 0.5rem; animation: open 0.35s ease; }
+        .panel[hidden] { display: none; }
+        .panel h2 { margin-bottom: 1rem; }
+        .panel h3 { font-size: 0.95rem; margin-bottom: 0.4rem; }
+        .panel p { color: var(--ink-soft); }
+        .panel ul { list-style: none; }
+        .panel li { padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
+        .discuss { display: inline-block; margin-top: 1.5rem; background: var(--ink); color: #FFFFFF; padding: 12px 24px; border-radius: 4px; font-weight: 600; font-size: 0.92rem; text-decoration: none; }
+        .discuss:hover { background: var(--blue); }
+        @media (max-width: 700px) { .tabs { grid-template-columns: repeat(3, 1fr); } .panel { grid-template-columns: 1fr; gap: 1.8rem; } }
     </style>
 </head>
 <body>
@@ -691,94 +596,57 @@
     <div class="trace"><span></span><span></span><span></span></div>
 
     <main>
-        <!-- Products Hero -->
-        <section class="products-hero">
-            <h1>What we build.</h1>
-            <p class="subheadline">Ready-to-adapt solutions we specialize in building:</p>
+        <!-- Solutions Hero -->
+        <section class="services-hero">
+            <h1>Solutions by industry</h1>
+            <p class="subheadline">Software designed around how your organisation works. Choose your industry.</p>
         </section>
 
         <div class="trace"><span></span><span></span><span></span></div>
 
-        <!-- Product Carousel -->
-        <section class="products-carousel">
+        <!-- Industry Tabs -->
+        <section class="services-list">
             <div class="section-inner">
-                <div class="carousel-container">
-                    <div class="carousel-track" id="carouselTrack">
-                        <!-- Product 1 -->
-                        <div class="product-card">
-                            <span class="product-number">01</span>
-                            <h3>School Portals</h3>
-                            <p>Student management, results/records, communication between staff, students, and parents — built for schools and institutions.</p>
-                            <a href="contact.html" class="enquire-link">Enquire →</a>
-                        </div>
-                        <!-- Product 2 -->
-                        <div class="product-card">
-                            <span class="product-number">02</span>
-                            <h3>Websites</h3>
-                            <p>Business websites, portfolios, e-commerce — clean, modern, mobile-friendly.</p>
-                            <a href="contact.html" class="enquire-link">Enquire →</a>
-                        </div>
-                        <!-- Product 3 -->
-                        <div class="product-card">
-                            <span class="product-number">03</span>
-                            <h3>Management Systems</h3>
-                            <p>Inventory, staff, customer, or operations management systems tailored to your business processes.</p>
-                            <a href="contact.html" class="enquire-link">Enquire →</a>
-                        </div>
-                        <!-- Product 4 -->
-                        <div class="product-card">
-                            <span class="product-number">04</span>
-                            <h3>Hospital &amp; Clinic Systems</h3>
-                            <p>Patient records, appointments, billing, and inventory for healthcare facilities.</p>
-                            <a href="contact.html" class="enquire-link">Enquire →</a>
-                        </div>
-                        <!-- Product 5 -->
-                        <div class="product-card">
-                            <span class="product-number">05</span>
-                            <h3>Retail POS Systems</h3>
-                            <p>Point-of-sale, inventory tracking, sales reporting, and customer management.</p>
-                            <a href="contact.html" class="enquire-link">Enquire →</a>
-                        </div>
-                        <!-- Product 6 -->
-                        <div class="product-card">
-                            <span class="product-number">06</span>
-                            <h3>Farming &amp; Agriculture Systems</h3>
-                            <p>Crop planning, supply chain tracking, weather integration, and produce management.</p>
-                            <a href="contact.html" class="enquire-link">Enquire →</a>
-                        </div>
-                        <!-- Product 7 -->
-                        <div class="product-card">
-                            <span class="product-number">07</span>
-                            <h3>NGO &amp; Donor Management</h3>
-                            <p>Beneficiary tracking, donor records, reporting, and compliance tools.</p>
-                            <a href="contact.html" class="enquire-link">Enquire →</a>
-                        </div>
-                        <!-- Product 8 -->
-                        <div class="product-card">
-                            <span class="product-number">08</span>
-                            <h3>Network Solutions</h3>
-                            <p>Professional network installation, configuration, troubleshooting, and maintenance to keep your business connected and secure.</p>
-                            <a href="contact.html" class="enquire-link">Enquire →</a>
-                        </div>
-                    </div>
-
-                    <!-- Navigation Buttons -->
-                    <button class="carousel-btn prev" id="prevBtn" aria-label="Previous products">‹</button>
-                    <button class="carousel-btn next" id="nextBtn" aria-label="Next products">›</button>
+                <div class="tabs" role="tablist" aria-label="Industries">
+                    <button type="button" role="tab" id="tab-school" aria-controls="school" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg><span>Education</span></button>
+                    <button type="button" role="tab" id="tab-clinic" aria-controls="clinic" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg><span>Healthcare</span></button>
+                    <button type="button" role="tab" id="tab-shop" aria-controls="shop" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l3 11h10l3-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Retail</span></button>
+                    <button type="button" role="tab" id="tab-farm" aria-controls="farm" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12C12 7 8 5 4 5c0 5 3 7 8 7zM12 14c0-4 3-6 8-6 0 4-3 6-8 6z"/></svg><span>Agriculture</span></button>
+                    <button type="button" role="tab" id="tab-ngo" aria-controls="ngo" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4 4 0 0 1 8-2 4 4 0 0 1 8 2c0 6-8 11-8 11z"/></svg><span>Non-profits</span></button>
+                    <button type="button" role="tab" id="tab-business" aria-controls="business" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3"/></svg><span>Enterprise</span></button>
                 </div>
-
-                <!-- Dots -->
-                <div class="carousel-indicators" id="carouselDots"></div>
+                <div class="panel" role="tabpanel" id="school" aria-labelledby="tab-school">
+                    <div><h2>School and college portals</h2><h3>The problem</h3><p>Results, fees and notices are spread across books, files and chats.</p><a class="discuss" href="contact.html">Discuss your project</a></div>
+                    <div><h3>What the system could include</h3><ul><li>Student records and results</li><li>Fee tracking</li><li>Messages between staff, students and parents</li></ul></div>
+                </div>
+                <div class="panel" role="tabpanel" id="clinic" aria-labelledby="tab-clinic" hidden>
+                    <div><h2>Clinic management systems</h2><h3>The problem</h3><p>Patient files and appointments are hard to keep up with.</p><a class="discuss" href="contact.html">Discuss your project</a></div>
+                    <div><h3>What the system could include</h3><ul><li>Patient records</li><li>Appointments</li><li>Billing and stock</li></ul></div>
+                </div>
+                <div class="panel" role="tabpanel" id="shop" aria-labelledby="tab-shop" hidden>
+                    <div><h2>Point of sale and inventory</h2><h3>The problem</h3><p>Sales and stock records don’t match.</p><a class="discuss" href="contact.html">Discuss your project</a></div>
+                    <div><h3>What the system could include</h3><ul><li>Recording sales</li><li>Stock tracking</li><li>Sales reports and customer records</li></ul></div>
+                </div>
+                <div class="panel" role="tabpanel" id="farm" aria-labelledby="tab-farm" hidden>
+                    <div><h2>Farm management systems</h2><h3>The problem</h3><p>Planning and produce records are hard to track.</p><a class="discuss" href="contact.html">Discuss your project</a></div>
+                    <div><h3>What the system could include</h3><ul><li>Crop planning</li><li>Produce and supply tracking</li><li>Weather information</li></ul></div>
+                </div>
+                <div class="panel" role="tabpanel" id="ngo" aria-labelledby="tab-ngo" hidden>
+                    <div><h2>Donor and beneficiary management</h2><h3>The problem</h3><p>Preparing reports for donors takes too long.</p><a class="discuss" href="contact.html">Discuss your project</a></div>
+                    <div><h3>What the system could include</h3><ul><li>Beneficiary tracking</li><li>Donor records</li><li>Reports</li></ul></div>
+                </div>
+                <div class="panel" role="tabpanel" id="business" aria-labelledby="tab-business" hidden>
+                    <div><h2>Business systems and websites</h2><h3>The problem</h3><p>Daily operations run on paper or disconnected files.</p><a class="discuss" href="contact.html">Discuss your project</a></div>
+                    <div><h3>What the system could include</h3><ul><li>Website or online shop</li><li>Staff and customer records</li><li>Tools for your daily operations</li></ul></div>
+                </div>
             </div>
         </section>
-
-        <div class="trace"><span></span><span></span><span></span></div>
 
         <!-- Closing Note -->
         <section class="closing-note">
             <div class="section-inner">
-                <p>Don't see what you need? If it's practical software or network-related, chances are we can build it.</p>
-                <a href="contact.html" class="cta-link">Contact us →</a>
+                <p>Don't see what you need listed? Reach out — if it's software or network-related, chances are we can build it.</p>
+                <a href="contact.html" class="cta-link">Tell us what you need</a>
             </div>
         </section>
     </main>
@@ -797,6 +665,14 @@
     </footer>
 
     <script>
+        const tabButtons = document.querySelectorAll('.tabs button');
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabButtons.forEach(b => b.setAttribute('aria-selected', b === btn));
+                document.querySelectorAll('.panel').forEach(p => p.hidden = p.id !== btn.getAttribute('aria-controls'));
+            });
+        });
+
         const hamburger = document.getElementById('hamburgerBtn');
         const sideNav = document.getElementById('sideNav');
         const overlay = document.getElementById('overlay');
@@ -818,168 +694,17 @@
         hamburger.addEventListener('click', toggleMenu);
         overlay.addEventListener('click', closeMenu);
 
+        // Close menu when a link is clicked
         document.querySelectorAll('.side-nav a').forEach(link => {
             link.addEventListener('click', closeMenu);
         });
 
+        // Close menu on escape key
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && sideNav.classList.contains('open')) {
                 closeMenu();
             }
         });
-
-        // ---------- Carousel Logic ----------
-        const track = document.getElementById('carouselTrack');
-        const cards = track.querySelectorAll('.product-card');
-        const totalCards = cards.length;
-        const prevBtn = document.getElementById('prevBtn');
-        const nextBtn = document.getElementById('nextBtn');
-        const dotsContainer = document.getElementById('carouselDots');
-
-        let currentIndex = 0;
-        let cardsPerView = 4;
-        let autoSlideInterval = null;
-        const autoSlideDelay = 4000;
-        let isPaused = false;
-
-        function getCardsPerView() {
-            if (window.innerWidth < 560) return 1;
-            if (window.innerWidth < 860) return 2;
-            if (window.innerWidth < 1024) return 3;
-            return 4;
-        }
-
-        function getGap() {
-            if (window.innerWidth < 560) return 16;
-            if (window.innerWidth < 860) return 16;
-            if (window.innerWidth < 1024) return 16;
-            return 24;
-        }
-
-        function updateCarousel(animate = true) {
-            cardsPerView = getCardsPerView();
-            const gap = getGap();
-            const cardWidth = cards[0].offsetWidth;
-            const maxIndex = Math.max(0, totalCards - cardsPerView);
-
-            if (currentIndex > maxIndex) currentIndex = maxIndex;
-            if (currentIndex < 0) currentIndex = 0;
-
-            const offset = currentIndex * (cardWidth + gap);
-            track.style.transform = `translateX(-${offset}px)`;
-
-            updateDots();
-            updateButtons();
-        }
-
-        function updateDots() {
-            const dots = document.querySelectorAll('.carousel-dot');
-            const maxIndex = Math.max(0, totalCards - cardsPerView);
-            const activeIndex = Math.min(currentIndex, maxIndex);
-            dots.forEach((dot, index) => {
-                dot.classList.toggle('active', index === activeIndex);
-            });
-        }
-
-        function updateButtons() {
-            const maxIndex = Math.max(0, totalCards - cardsPerView);
-            prevBtn.disabled = currentIndex === 0;
-            nextBtn.disabled = currentIndex >= maxIndex;
-        }
-
-        function goToSlide(index) {
-            const maxIndex = Math.max(0, totalCards - cardsPerView);
-            if (index < 0) index = 0;
-            if (index > maxIndex) index = maxIndex;
-            currentIndex = index;
-            updateCarousel();
-        }
-
-        function nextSlide() {
-            const maxIndex = Math.max(0, totalCards - cardsPerView);
-            if (currentIndex < maxIndex) {
-                currentIndex++;
-            } else {
-                currentIndex = 0;
-            }
-            updateCarousel();
-        }
-
-        function prevSlide() {
-            if (currentIndex > 0) {
-                currentIndex--;
-            } else {
-                const maxIndex = Math.max(0, totalCards - cardsPerView);
-                currentIndex = maxIndex;
-            }
-            updateCarousel();
-        }
-
-        function createDots() {
-            dotsContainer.innerHTML = '';
-            const maxIndex = Math.max(0, totalCards - cardsPerView);
-            for (let i = 0; i <= maxIndex; i++) {
-                const dot = document.createElement('button');
-                dot.className = 'carousel-dot';
-                dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
-                dot.addEventListener('click', () => {
-                    goToSlide(i);
-                    resetAutoSlide();
-                });
-                dotsContainer.appendChild(dot);
-            }
-            updateDots();
-        }
-
-        function startAutoSlide() {
-            if (autoSlideInterval) {
-                clearInterval(autoSlideInterval);
-            }
-            autoSlideInterval = setInterval(() => {
-                if (!isPaused) {
-                    nextSlide();
-                }
-            }, autoSlideDelay);
-        }
-
-        function resetAutoSlide() {
-            startAutoSlide();
-        }
-
-        prevBtn.addEventListener('click', () => {
-            prevSlide();
-            resetAutoSlide();
-        });
-
-        nextBtn.addEventListener('click', () => {
-            nextSlide();
-            resetAutoSlide();
-        });
-
-        const carouselContainer = document.querySelector('.carousel-container');
-        carouselContainer.addEventListener('mouseenter', () => {
-            isPaused = true;
-        });
-        carouselContainer.addEventListener('mouseleave', () => {
-            isPaused = false;
-        });
-
-        let resizeTimeout;
-        window.addEventListener('resize', () => {
-            clearTimeout(resizeTimeout);
-            resizeTimeout = setTimeout(() => {
-                createDots();
-                const maxIndex = Math.max(0, totalCards - getCardsPerView());
-                if (currentIndex > maxIndex) currentIndex = maxIndex;
-                updateCarousel();
-            }, 250);
-        });
-
-        createDots();
-        setTimeout(() => {
-            updateCarousel();
-            startAutoSlide();
-        }, 100);
     </script>
 </body>
 </html>
